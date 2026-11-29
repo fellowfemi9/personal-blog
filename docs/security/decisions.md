@@ -15,6 +15,8 @@ Each record covers the decision, the alternatives considered, and the residual r
 **Date:** 2026-11-28 · **Status:** Accepted · **Risk:** R-10
 **Decision:** Allowlisted keyword retrieval over the 5 published posts (`lib/retrieval.ts`).
 **Why:** At 5 documents, a vector DB adds a new data store, credentials, and cost for no measurable accuracy gain (citation accuracy is 100%). Keyword retrieval is deterministic and unit-testable in CI.
+**Update (2026-11-29):** Switched from keyword overlap to **BM25** ranking and cite only the **single best post**. Production showed weak secondary citations, such as a pumping question also citing the pregnancy guide. Measured runner-up/top score ratios (0.81–0.96) didn't separate relevant from weak runner-ups, so a threshold wasn't reliable.
+**Trade-off:** Questions that span two posts get context from only one. Accepted: the 5 posts are topically distinct, and an exact citation matters more for a health site.
 **Revisit when:** The corpus exceeds ~30 posts or citation accuracy falls below 95%.
 
 ### ADR-003: Medical disclaimer enforced in code, not in the prompt

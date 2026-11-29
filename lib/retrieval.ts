@@ -13,7 +13,9 @@ export interface Source {
 
 interface Chunk extends Source {
   text: string;
-  terms: Set<string>;
+  tf: Map<string, number>;
+  len: number;
+  titleTerms: Set<string>;
 }
 
 // Section number in blogContext.ts -> published post. Allowlist: a section with no
@@ -81,12 +83,29 @@ function parse(): { preamble: string; chunks: Chunk[] } {
       .replace(/━+\s*\nEND OF BLOG CONTENT[\s\S]*$/, "")
       .replace(/═+\s*$/, "")
       .trim();
-    chunks.push({ id, ...meta, text, terms: new Set(tokenize(meta.title + " " + text)) });
+    const tf = new Map<string, number>();
+    for (const t of tokenize(meta.title + " " + text)) tf.set(t, (tf.get(t) ?? 0) + 1);
+    let len = 0;
+    for (const n of tf.values()) len += n;
+    chunks.push({ id, ...meta, text, tf, len, titleTerms: new Set(tokenize(meta.title)) });
   }
   return { preamble, chunks };
 }
 
 const { preamble: PREAMBLE, chunks: CHUNKS } = parse();
+
+// BM25 ranking: rare terms weigh more, repeated terms saturate, and long posts
+// don't win just by being long.
+const K1 = 1.2, B = 0.75;
+const TITLE_BOOST = 1.0;
+const N = CHUNKS.length;
+const AVG_LEN = CHUNKS.reduce((a, c) => a + c.len, 0) / (N || 1);
+const DF = new Map<string, number>();
+for (const c of CHUNKS) for (const t of c.tf.keys()) DF.set(t, (DF.get(t) ?? 0) + 1);
+const idf = (t: string) => {
+  const df = DF.get(t) ?? 0;
+  return Math.log(1 + (N - df + 0.5) / (df + 0.5));
+};
 export const ALL_SOURCES: Source[] = CHUNKS.map(({ id, title, url }) => ({ id, title, url }));
 
 export interface Retrieval {
@@ -94,25 +113,33 @@ export interface Retrieval {
   context: string;
 }
 
-const MAX_CHUNKS = 2;
+const MAX_CHUNKS = 1; // see ADR-002: single best source keeps citations exact
 
 export function retrieve(question: string): Retrieval {
-  const q = new Set<string>();
-  for (const t of tokenize(question)) {
-    q.add(t);
-    for (const s of SYNONYMS[t] ?? []) q.add(stem(s));
+  // Query terms with weights: words the user typed = 1, synonym expansions = 0.5
+  const q = new Map<string, number>();
+  for (const t of tokenize(question)) q.set(t, 1);
+  for (const t of [...q.keys()]) {
+    for (const s of SYNONYMS[t] ?? []) {
+      const st = stem(s);
+      if (!q.has(st)) q.set(st, 0.5);
+    }
   }
 
   const scored = CHUNKS.map((c) => {
     let score = 0;
-    for (const t of q) if (c.terms.has(t)) score++;
+    for (const [t, w] of q) {
+      const n = c.tf.get(t);
+      if (n) score += w * idf(t) * (n * (K1 + 1)) / (n + K1 * (1 - B + (B * c.len) / AVG_LEN));
+      // Field boost for words the user typed that appear in the post title
+      if (w === 1 && c.titleTerms.has(t)) score += TITLE_BOOST;
+    }
     return { c, score };
   })
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score);
 
-  // Keep the top chunk plus a runner-up only if it scores nearly as well (avoids weak citations).
-  const top = scored.slice(0, MAX_CHUNKS).filter((x, i) => i === 0 || x.score >= scored[0].score * 0.75);
+  const top = scored.slice(0, MAX_CHUNKS);
   const selected = top.map((x) => x.c);
 
   return {
