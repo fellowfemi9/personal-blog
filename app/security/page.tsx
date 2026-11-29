@@ -38,7 +38,7 @@ const THREATS = [
 export default function SecurityPage() {
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ background: "linear-gradient(135deg, #0a0414 0%, #130828 50%, #0a0414 100%)" }}>
-      <PageHeader title="Security & AI Transparency" accent="text-amber-400" />
+      <PageHeader title="Security & AI" accent="text-amber-400" />
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
         <div className="text-center mb-10">

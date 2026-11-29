@@ -226,7 +226,7 @@ export default function AskFemi9() {
               {loading && !answer && <TypingDots />}
               {answer && (
                 <p className="text-gray-700 text-sm leading-relaxed whitespace-pre-wrap">
-                  {answer}
+                  {answer.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#{1,6}\s+/gm, "")}
                   {loading && <TypingDots />}
                 </p>
               )}

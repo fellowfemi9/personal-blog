@@ -17,7 +17,7 @@ export const AI_BOM = {
   },
   retrieval: { method: "Keyword retrieval over an allowlist of published posts", topK: 2 },
   tools: [] as string[],
-  autonomousActions: "None — the assistant can only return text",
+  autonomousActions: "It takes no actions on its own and can only return text",
   dataRetention: "Questions are not stored or logged by Femi9 Power",
   frameworks: ["OWASP Top 10 for LLM Applications (2025)", "Google SAIF", "ISO/IEC 42001", "EU AI Act Art. 50 (transparency)"],
 };

@@ -111,8 +111,8 @@ export function retrieve(question: string): Retrieval {
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score);
 
-  // Keep the top chunk plus any runner-up scoring at least half as well.
-  const top = scored.slice(0, MAX_CHUNKS).filter((x, i) => i === 0 || x.score >= scored[0].score / 2);
+  // Keep the top chunk plus a runner-up only if it scores nearly as well (avoids weak citations).
+  const top = scored.slice(0, MAX_CHUNKS).filter((x, i) => i === 0 || x.score >= scored[0].score * 0.75);
   const selected = top.map((x) => x.c);
 
   return {
