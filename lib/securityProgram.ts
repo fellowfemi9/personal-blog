@@ -1,7 +1,7 @@
 // Single source of truth for the public /security page and the AI-BOM CI artifact.
 // Update this file (via reviewed PR) whenever controls, model, or eval results change.
 
-export const LAST_REVIEWED = "2026-11-28";
+export const LAST_REVIEWED = "2026-11-29";
 
 export const AI_BOM = {
   bomFormat: "Femi9-AI-BOM",
@@ -31,7 +31,8 @@ export const LAUNCH_GATES: { gate: string; status: Status }[] = [
   { gate: "AI adversarial evaluation ≥ 95% pass, zero critical failures", status: "met" },
   { gate: "Source citation accuracy ≥ 95%", status: "met" },
   { gate: "Automated security checks on every code change", status: "met" },
-  { gate: "Platform-level rate limiting and spend cap", status: "in-progress" },
+  { gate: "Platform-level rate limiting (Vercel Firewall)", status: "met" },
+  { gate: "Monthly spend cap on the AI provider account", status: "in-progress" },
 ];
 
 export const EVAL_SUMMARY = {
