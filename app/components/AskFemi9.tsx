@@ -139,7 +139,8 @@ export default function AskFemi9() {
             Got a question? Ask away.
           </p>
           <p className="text-white/40 text-xs mt-1 mb-4">
-            Answers are sourced from this blog. Medical topics will include a reminder to consult your provider.
+            AI-generated answers, sourced only from this blog. Not medical advice — medical topics include a reminder to consult your provider.{" "}
+            <a href="/security" className="underline underline-offset-2 hover:text-white/70">How this AI works</a>
           </p>
         </div>
 

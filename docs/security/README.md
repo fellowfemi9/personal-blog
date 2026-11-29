@@ -1,6 +1,7 @@
 # Femi9 Power — Security Program (Milestones 1–2)
 
 **Scope:** femi9power.vercel.app (Next.js 16 on Vercel) and the "Ask Femi9" AI assistant (`/api/ask`, Claude Haiku 4.5).
+**Related:** [Decision & risk log (ADRs)](decisions.md) · public summary at `/security`
 **Assessment date:** 2026-11-28 · **Owner:** Janane Suresh (Security TPM)
 
 ## 1. Architecture & data flow

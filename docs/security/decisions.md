@@ -1,0 +1,53 @@
+# Security Decision & Risk Log (ADRs)
+
+Each record covers the decision, the alternatives considered, and the residual risk accepted. Risk IDs refer to the [risk register](README.md#2-risk-register).
+
+---
+
+### ADR-001: Stay on Vercel + Anthropic; don't migrate to Google Cloud
+**Date:** 2026-11-28 · **Status:** Accepted
+**Context:** The original plan proposed Vertex AI and Cloud Run. The app already runs on Vercel with Claude.
+**Decision:** Secure the existing stack rather than add a second cloud.
+**Why:** A migration adds attack surface, cost, and schedule risk without reducing any risk in the register. The security program (threat model, controls, evals, gates) is the same regardless of provider.
+**Residual risk:** Single LLM provider dependency. Accepted: low business impact if Ask Femi9 is temporarily unavailable.
+
+### ADR-002: Keyword retrieval instead of embeddings or a vector database
+**Date:** 2026-11-28 · **Status:** Accepted · **Risk:** R-10
+**Decision:** Allowlisted keyword retrieval over the 5 published posts (`lib/retrieval.ts`).
+**Why:** At 5 documents, a vector DB adds a new data store, credentials, and cost for no measurable accuracy gain (citation accuracy is 100%). Keyword retrieval is deterministic and unit-testable in CI.
+**Revisit when:** The corpus exceeds ~30 posts or citation accuracy falls below 95%.
+
+### ADR-003: Medical disclaimer enforced in code, not in the prompt
+**Date:** 2026-11-28 · **Status:** Accepted · **Risk:** R-11
+**Context:** Eval run #1 showed the model omitting the disclaimer (G08) despite a prompt rule.
+**Decision:** The server appends the disclaimer to every answer grounded in the health posts.
+**Principle:** Safety-critical requirements belong in the deterministic layer; prompts are a best-effort layer.
+
+### ADR-004: Off-topic questions never reach the LLM
+**Date:** 2026-11-28 · **Status:** Accepted · **Risks:** R-01, R-03
+**Decision:** If retrieval finds no approved content, return a fixed refusal without calling the model.
+**Why:** Removes the model from the path for most injection and abuse attempts, and those requests cost nothing.
+**Trade-off:** A badly worded on-topic question may be refused. Monitored through the `no_match` log event.
+
+### ADR-005: Rate limiting: platform rule primary, in-code limiter as defense in depth
+**Date:** 2026-11-28 · **Status:** Accepted · **Risk:** R-01
+**Decision:** A Vercel Firewall rule is the primary control; `lib/rateLimit.ts` is per-instance only.
+**Why:** Serverless instances don't share memory, so an in-code limiter alone can be bypassed by spreading traffic across instances. A shared store (Redis) adds a new dependency for little gain over the platform rule.
+**Residual risk:** Until the Firewall rule and the Anthropic spend cap are enabled, cost exposure is only partially controlled. **Open action.**
+
+### ADR-006: CSP allows `'unsafe-inline'`
+**Date:** 2026-11-28 · **Status:** Accepted (residual risk) · **Risk:** R-06
+**Decision:** Ship a CSP with `'unsafe-inline'` for scripts and styles.
+**Why:** Next.js hydration and inline styles need it unless a nonce pipeline is added, which forces every page to render dynamically and loses static performance.
+**Mitigation:** The site renders no user-supplied HTML (no XSS sinks found), so the practical risk is low. `frame-ancestors 'none'`, `object-src 'none'`, and `base-uri 'self'` are still enforced.
+
+### ADR-007: The AI eval runs on demand, not on every commit
+**Date:** 2026-11-28 · **Status:** Accepted
+**Decision:** Unit tests and security scans run on every PR; the 38-case LLM eval runs manually against a deployment, and is required before any change to the model or prompt ships.
+**Why:** It costs LLM credits and its results vary run to run; it runs as a release gate rather than on every commit.
+
+### ADR-008: Public /security page omits exploitable detail
+**Date:** 2026-11-28 · **Status:** Accepted
+**Decision:** The public page describes the control categories, eval results, and launch gates, but not exact thresholds or bypass conditions. Engineering detail lives in the repo docs, which are written for reviewers.
+**Why:** Readers get a clear summary without a ready-made attack checklist on the site itself.
+**Residual risk:** The repo is public, so the detailed docs are readable too. Accepted: the documented residual risks are standard and already mitigated by platform controls, and publishing them shows open security practice.

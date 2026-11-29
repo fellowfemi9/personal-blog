@@ -39,6 +39,15 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
+      - name: Generate SBOM (CycloneDX) and AI-BOM
+        run: |
+          mkdir -p bom
+          npm sbom --sbom-format cyclonedx --omit dev > bom/sbom.cdx.json
+          node --no-warnings scripts/ai-bom.ts bom/ai-bom.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom-ai-bom
+          path: bom/
 
   codeql:
     runs-on: ubuntu-latest
