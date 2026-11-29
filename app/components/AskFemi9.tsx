@@ -56,7 +56,8 @@ export default function AskFemi9() {
       });
 
       if (!res.ok) {
-        throw new Error("Request failed");
+        const msg = res.status === 429 || res.status === 400 ? await res.text() : "";
+        throw Object.assign(new Error(msg), { userFacing: Boolean(msg) });
       }
 
       const reader = res.body?.getReader();
@@ -70,8 +71,9 @@ export default function AskFemi9() {
         fullText += decoder.decode(value, { stream: true });
         setAnswer(fullText);
       }
-    } catch {
-      setError("Something went wrong. Please try again in a moment.");
+    } catch (e) {
+      const err = e as Error & { userFacing?: boolean };
+      setError(err?.userFacing ? err.message : "Something went wrong. Please try again in a moment.");
     } finally {
       setLoading(false);
     }

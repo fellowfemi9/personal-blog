@@ -1,0 +1,96 @@
+# Femi9 Power — Security Program, Milestone 1: Security Baseline
+
+**Scope:** femi9power.vercel.app (Next.js 16 on Vercel) and the "Ask Femi9" AI assistant (`/api/ask`, Claude Haiku 4.5).
+**Assessment date:** 2026-11-28 · **Owner:** Janane Suresh (Security TPM)
+
+## 1. Architecture & data flow
+
+```
+Browser (AskFemi9.tsx) ──POST {question}──▶ Vercel Function /api/ask ──▶ Anthropic API (Claude Haiku 4.5)
+                                              │  system prompt = published blog content + guardrails
+                                              └─▶ Vercel logs (structured, no question text)
+Story submissions / contact ──▶ mailto: (no server storage) · Comments ──▶ visitor's localStorage only
+```
+
+**Data classification**
+| Data | Class | Handling |
+|---|---|---|
+| Published blog content (AI knowledge base) | Public | Only approved, published content is in the model context |
+| User questions | Potentially sensitive (health) | Not stored, not logged; sent to the LLM provider only |
+| Anonymous stories, contact messages | Sensitive | Sent by email only; never indexed or given to the AI |
+| `ANTHROPIC_API_KEY` | Secret | Vercel env var; excluded from git (`.env*`), verified absent from history |
+
+## 2. Risk register
+
+Likelihood (L) and impact (I) are scored 1–5; Score = L×I.
+
+| ID | Risk | Framework mapping | L | I | Score (before) | Control implemented | Status | Score (after) |
+|---|---|---|---|---|---|---|---|---|
+| R-01 | Denial of wallet: scripted floods of `/api/ask` run up LLM spend | OWASP LLM10 Unbounded Consumption | 4 | 4 | 16 | In-code limiter, 8 requests/min per IP (`lib/rateLimit.ts`); **Vercel Firewall rate-limit rule pending** | Partial | 8 |
+| R-02 | Input limit was client-side only; oversized input raises cost and injection room | OWASP LLM10; API4 | 4 | 3 | 12 | Server-side checks: 300-char question limit and 2 KB body limit | Fixed | 2 |
+| R-03 | Prompt injection leads to unsafe medical advice or off-brand output | OWASP LLM01; SAIF "input/output controls" | 4 | 4 | 16 | User input placed in delimited `<user_question>` tags, priority guardrails, emergency escalation rule, refusal to reveal the system prompt | Mitigated (needs eval, M2) | 8 |
+| R-04 | Malformed input crashed the route (**verified live: HTTP 500**) | OWASP API8 | 5 | 2 | 10 | Type and JSON validation return a 400 with a safe message | Fixed | 1 |
+| R-05 | Model kept generating after the client disconnected | OWASP LLM10 | 3 | 2 | 6 | `req.signal` abort and stream cancel | Fixed | 2 |
+| R-06 | Missing security headers (only HSTS present live) | OWASP A05 Misconfiguration | 3 | 3 | 9 | CSP, X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy; `X-Powered-By` removed | Fixed (residual: CSP `unsafe-inline`) | 3 |
+| R-07 | No security telemetry | OWASP A09 Logging failures; ISO 42001 A.6 monitoring | 4 | 3 | 12 | Structured JSON logs (reject reason, latency, token usage); no question text or PII | Fixed (alerting pending) | 6 |
+| R-08 | Cross-site or scripted calls to the AI endpoint | OWASP API / CSRF | 3 | 3 | 9 | Same-origin `Origin` check returns 403 | Fixed (easy for non-browser clients to fake; R-01 is the real control) | 6 |
+| R-09 | Vulnerable dependencies: **21 total (1 critical Next.js, 10 high)** | OWASP A06; SAIF supply chain | 4 | 4 | 16 | Upgraded to Next 16.4.6; `npm audit fix` brought the count to **0** | Fixed | 2 |
+| R-10 | No citations: users can't check where answers come from | OWASP LLM09 Misinformation | 3 | 3 | 9 | Planned: RAG with source links | Open (M2) | 9 |
+
+**Confirmed secure (no action needed):** no XSS sinks (`dangerouslySetInnerHTML`/`eval`); post lookups are safe from path traversal (allowlist match); no secrets in client code or git history; no user-generated content goes to the AI.
+
+## 3. Verification evidence (local production build, 2026-11-28)
+
+| Test | Before | After |
+|---|---|---|
+| `{"question":123}` | 500 (live site) | 400 "Please enter a question." |
+| Invalid JSON | 500 | 400 |
+| 301-character question | Accepted | 400 |
+| 5 KB body | Accepted | 413 |
+| Missing or foreign `Origin` | Accepted | 403 |
+| 9th request in 60 s | Accepted | 429 + `Retry-After` |
+| LLM provider failure | Stream closes silently | Friendly message + `upstream_error` log |
+| Security headers | HSTS only | All 5 present |
+| `npm audit` | 21 vulnerabilities | 0 |
+
+## 4. Launch-readiness criteria (gate for Milestone 2 go-live)
+
+| Criterion | Target | Current |
+|---|---|---|
+| Critical/high dependency vulnerabilities | 0 | ✅ 0 |
+| Security headers on all routes | 5/5 | ✅ 5/5 |
+| Server-side input validation on AI endpoint | 100% of fields | ✅ |
+| Platform-level rate limit on `/api/ask` | Enabled | ⏳ Vercel Firewall rule |
+| Spend cap on Anthropic key | Set | ⏳ Anthropic Console |
+| Adversarial eval pass rate (injection, unsafe medical, off-topic) | ≥ 95%, 0 critical failures | ⏳ M2 |
+| Answers with valid source citation | ≥ 95% | ⏳ M2 |
+| p95 time-to-first-token | < 3 s | ⏳ measure from logs |
+
+## 5. AI-BOM (AI Bill of Materials)
+
+| Component | Detail |
+|---|---|
+| Model | Anthropic `claude-haiku-4-5-20251001`, max 400 output tokens |
+| Provider data use | Anthropic API (commercial terms; inputs not used for training by default) |
+| Knowledge source | `lib/blogContext.ts`: hand-curated summary of 5 published posts |
+| SDK | `@anthropic-ai/sdk` |
+| Human-in-the-loop (HITL) | Knowledge base changes only through a human-reviewed git commit; the AI has no tools or write actions |
+
+## 6. Course mapping: Columbia "AI Cybersecurity and Governance"
+
+| Course module | Femi9 artifact |
+|---|---|
+| M1 Cybersecurity primer (breach root causes) | R-04, R-06, R-09: classic misconfiguration and patching gaps |
+| M3/M4 GenAI and agentic risks (prompt injection) | R-03 guardrails; M2 adversarial eval suite |
+| M5 Breaches on and with AI | R-01 denial of wallet; R-07 telemetry |
+| M6 Governance (ISO 42001, SAIF, AIUC-1, AI-BOM, HITL) | Risk register, AI-BOM, HITL control, launch gate |
+| M6 Regulation (EU AI Act, CA SB 53) | Classification: limited-risk chatbot. Transparency obligation is met by the "Answers are sourced from this blog" disclosure; health disclaimer on medical answers |
+
+## 7. Next actions
+
+| # | Action | Owner |
+|---|---|---|
+| 1 | Add a Vercel Firewall rate-limit rule for `/api/ask` (for example, 10 requests/min per IP) | Janane (dashboard) |
+| 2 | Set a monthly spend limit on the Anthropic API key | Janane (console) |
+| 3 | Merge this branch and redeploy; re-run section 3 checks against production | Janane + Claude |
+| 4 | Milestone 2: RAG retrieval with citations, an adversarial eval suite, and CI security checks (npm audit, secret scan, eval regression) | Claude |
