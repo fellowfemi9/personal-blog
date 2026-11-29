@@ -35,7 +35,9 @@ Each record covers the decision, the alternatives considered, and the residual r
 **Date:** 2026-11-28 · **Status:** Accepted · **Risk:** R-01
 **Decision:** A Vercel Firewall rule is the primary control; `lib/rateLimit.ts` is per-instance only.
 **Why:** Serverless instances don't share memory, so an in-code limiter alone can be bypassed by spreading traffic across instances. A shared store (Redis) adds a new dependency for little gain over the platform rule.
-**Residual risk:** Until the Firewall rule and the Anthropic spend cap are enabled, cost exposure is only partially controlled. **Open action.**
+**Production finding (2026-11-29):** 10 rapid requests to the live site weren't throttled, which confirmed the per-instance limitation.
+**Resolution:** Vercel Firewall rule "Rate limit /api/ask" (10 requests/60 s per IP, fixed window) published 2026-11-29; verified by a 429 with `x-vercel-mitigated: deny`.
+**Residual risk:** An attacker rotating IPs can exceed it. The Anthropic monthly spend cap is the backstop. **Open action.**
 
 ### ADR-006: CSP allows `'unsafe-inline'`
 **Date:** 2026-11-28 · **Status:** Accepted (residual risk) · **Risk:** R-06
