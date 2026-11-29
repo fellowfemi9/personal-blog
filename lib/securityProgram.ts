@@ -15,7 +15,7 @@ export const AI_BOM = {
     excludes: ["user-submitted stories", "comments", "contact messages", "any personal data"],
     changeControl: "Human-reviewed git commit (HITL)",
   },
-  retrieval: { method: "Keyword retrieval over an allowlist of published posts", topK: 2 },
+  retrieval: { method: "BM25 ranking over an allowlist of published posts", topK: 1 },
   tools: [] as string[],
   autonomousActions: "It takes no actions on its own and can only return text",
   dataRetention: "Questions are not stored or logged by Femi9 Power",

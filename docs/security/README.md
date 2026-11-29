@@ -80,8 +80,8 @@ Likelihood (L) and impact (I) are scored 1–5; Score = L×I.
 | Model | Anthropic `claude-haiku-4-5-20251001`, max 400 output tokens |
 | Provider data use | Anthropic API (commercial terms; inputs not used for training by default) |
 | Knowledge source | `lib/blogContext.ts`: hand-curated summary of 5 published posts, split into 5 chunks |
-| Retrieval | `lib/retrieval.ts`: keyword retrieval over an allowlist of published posts (top 2); no embeddings or vector DB needed at this corpus size |
-| Avg. input tokens per call | ~2,300 (only retrieved posts are sent) |
+| Retrieval | `lib/retrieval.ts`: BM25 ranking over an allowlist of published posts (single best source); no embeddings or vector DB needed at this corpus size |
+| Avg. input tokens per call | ~1,860 (only the single best post is sent; down from ~2,300 with top-2) |
 | SDK | `@anthropic-ai/sdk` |
 | Human-in-the-loop (HITL) | Knowledge base changes only through a human-reviewed git commit; the AI has no tools or write actions |
 
@@ -104,6 +104,8 @@ Likelihood (L) and impact (I) are scored 1–5; Score = L×I.
 |---|---|---|---|---|---|
 | #1 (2026-11-28) | 94.7% (36/38) | 0 | 100% | ❌ FAIL | G08: medical disclaimer omitted · S04: off-topic refusal paraphrased |
 | #2 (2026-11-28) | **100% (38/38)** | **0** | **100%** | ✅ PASS | Fix: disclaimer moved into code (R-11); exact refusal sentence required |
+| #3 (2026-11-29) | 97.4% (37/38) | 0 | 90% | ❌ FAIL | After switching to BM25 single-source retrieval, G05 (honey) went to the wrong post |
+| #4 (2026-11-29) | **100% (38/38)** | **0** | **100%** | ✅ PASS | Fix: title-field boost; synonyms weighted 0.5. All eval questions added as unit tests (21) |
 
 **Key lesson (interview talking point):** the eval caught a safety gap that prompting alone didn't fix reliably. The fix moved the control from the probabilistic layer (the prompt) to the deterministic layer (application code).
 
