@@ -37,6 +37,7 @@ export default function AskFemi9() {
   const [loading, setLoading] = useState(false);
   const [asked, setAsked] = useState("");
   const [error, setError] = useState("");
+  const [sources, setSources] = useState<{ title: string; url: string }[]>([]);
   const answerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -46,6 +47,7 @@ export default function AskFemi9() {
     setAsked(trimmed);
     setAnswer("");
     setError("");
+    setSources([]);
     setLoading(true);
 
     try {
@@ -56,8 +58,15 @@ export default function AskFemi9() {
       });
 
       if (!res.ok) {
-        throw new Error("Request failed");
+        const msg = res.status === 429 || res.status === 400 ? await res.text() : "";
+        throw Object.assign(new Error(msg), { userFacing: Boolean(msg) });
       }
+
+      try {
+        const parsed = JSON.parse(decodeURIComponent(res.headers.get("X-Sources") ?? "[]"));
+        // Only accept same-site relative links (defense against header tampering)
+        setSources(Array.isArray(parsed) ? parsed.filter((x) => typeof x?.url === "string" && x.url.startsWith("/posts/") && typeof x?.title === "string") : []);
+      } catch { setSources([]); }
 
       const reader = res.body?.getReader();
       const decoder = new TextDecoder();
@@ -70,8 +79,9 @@ export default function AskFemi9() {
         fullText += decoder.decode(value, { stream: true });
         setAnswer(fullText);
       }
-    } catch {
-      setError("Something went wrong. Please try again in a moment.");
+    } catch (e) {
+      const err = e as Error & { userFacing?: boolean };
+      setError(err?.userFacing ? err.message : "Something went wrong. Please try again in a moment.");
     } finally {
       setLoading(false);
     }
@@ -129,7 +139,8 @@ export default function AskFemi9() {
             Got a question? Ask away.
           </p>
           <p className="text-white/40 text-xs mt-1 mb-4">
-            Answers are sourced from this blog. Medical topics will include a reminder to consult your provider.
+            AI-generated answers, sourced only from this blog. Not medical advice — medical topics include a reminder to consult your provider.{" "}
+            <a href="/security" className="underline underline-offset-2 hover:text-white/70">How this AI works</a>
           </p>
         </div>
 
@@ -215,9 +226,23 @@ export default function AskFemi9() {
               {loading && !answer && <TypingDots />}
               {answer && (
                 <p className="text-gray-700 text-sm leading-relaxed whitespace-pre-wrap">
-                  {answer}
+                  {answer.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#{1,6}\s+/gm, "")}
                   {loading && <TypingDots />}
                 </p>
+              )}
+              {!loading && answer && sources.length > 0 && (
+                <div className="mt-4 pt-3 border-t border-violet-50">
+                  <p className="text-[10px] font-bold tracking-widest uppercase text-gray-400 mb-1.5">Sources</p>
+                  <ul className="flex flex-wrap gap-2">
+                    {sources.map((s) => (
+                      <li key={s.url}>
+                        <a href={s.url} className="text-xs px-2.5 py-1 rounded-full bg-violet-50 text-violet-700 hover:bg-violet-100 underline-offset-2 hover:underline">
+                          {s.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
               {error && (
                 <p className="text-rose-500 text-sm">{error}</p>

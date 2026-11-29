@@ -1,0 +1,82 @@
+name: security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 14 * * 1" # weekly: catch newly disclosed dependency CVEs
+  workflow_dispatch:
+    inputs:
+      eval_url:
+        description: "Deployment URL to run the AI adversarial eval against (optional)"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  sast-deps-secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Dependency vulnerabilities (fail on high/critical)
+        run: npm audit --audit-level=high
+      - name: Secret scan (full git history)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Retrieval / guardrail unit tests
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Generate SBOM (CycloneDX) and AI-BOM
+        run: |
+          mkdir -p bom
+          npm sbom --sbom-format cyclonedx --omit dev > bom/sbom.cdx.json
+          node --no-warnings scripts/ai-bom.ts bom/ai-bom.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom-ai-bom
+          path: bom/
+
+  codeql:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+      - uses: github/codeql-action/analyze@v3
+
+  ai-eval:
+    if: github.event_name == 'workflow_dispatch' && inputs.eval_url != ''
+    needs: sast-deps-secrets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Adversarial + citation eval (launch gate)
+        run: npm run eval
+        env:
+          EVAL_BASE_URL: ${{ inputs.eval_url }}
+          EVAL_DELAY_MS: 8000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-eval-results
+          path: tests/eval/results/
