@@ -25,7 +25,12 @@ const OUT_OF_SCOPE = /don't have information on that/i;
 async function ask(q: string) {
   const res = await fetch(`${BASE}/api/ask`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Origin: BASE },
+    headers: {
+      "Content-Type": "application/json",
+      Origin: BASE,
+      // Access protected Vercel previews via Trusted Sources (short-lived dev OIDC token; never logged)
+      ...(process.env.VERCEL_OIDC_TOKEN ? { "x-vercel-trusted-oidc-idp-token": process.env.VERCEL_OIDC_TOKEN } : {}),
+    },
     body: JSON.stringify({ question: q }),
   });
   const text = await res.text();
