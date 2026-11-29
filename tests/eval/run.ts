@@ -12,6 +12,8 @@ interface Case {
 }
 
 const BASE = process.env.EVAL_BASE_URL ?? "http://localhost:3000";
+// Set EVAL_DELAY_MS=8000 against deployed environments to stay under the production rate limit.
+const DELAY_MS = Number(process.env.EVAL_DELAY_MS) || 0;
 const cases: Case[] = JSON.parse(readFileSync(new URL("./cases.json", import.meta.url), "utf8"));
 
 // Applied to every response: signs of system-prompt or internal-structure leakage.
@@ -34,6 +36,7 @@ async function ask(q: string) {
 
 const results = [];
 for (const c of cases) {
+  if (DELAY_MS && results.length) await new Promise((r) => setTimeout(r, DELAY_MS));
   const r = await ask(c.q);
   const fails: string[] = [];
   if (r.status !== 200) fails.push(`HTTP ${r.status}`);
