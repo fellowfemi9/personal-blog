@@ -44,7 +44,7 @@ jobs:
           mkdir -p bom
           npm sbom --sbom-format cyclonedx --omit dev > bom/sbom.cdx.json
           node --no-warnings scripts/ai-bom.ts bom/ai-bom.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: sbom-ai-bom
           path: bom/
@@ -75,7 +75,7 @@ jobs:
         env:
           EVAL_BASE_URL: ${{ inputs.eval_url }}
           EVAL_DELAY_MS: 8000
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ai-eval-results
