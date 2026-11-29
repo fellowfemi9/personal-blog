@@ -1,4 +1,4 @@
-# Femi9 Power — Security Program, Milestone 1: Security Baseline
+# Femi9 Power — Security Program (Milestones 1–2)
 
 **Scope:** femi9power.vercel.app (Next.js 16 on Vercel) and the "Ask Femi9" AI assistant (`/api/ask`, Claude Haiku 4.5).
 **Assessment date:** 2026-11-28 · **Owner:** Janane Suresh (Security TPM)
@@ -6,9 +6,13 @@
 ## 1. Architecture & data flow
 
 ```
-Browser (AskFemi9.tsx) ──POST {question}──▶ Vercel Function /api/ask ──▶ Anthropic API (Claude Haiku 4.5)
-                                              │  system prompt = published blog content + guardrails
-                                              └─▶ Vercel logs (structured, no question text)
+Browser (AskFemi9.tsx) ──POST {question}──▶ Vercel Function /api/ask
+   ▲  answer + source links (X-Sources)          │ 1. origin check · rate limit · input validation
+   │                                             │ 2. retrieve top posts from approved KB (lib/retrieval.ts)
+   │                                             │    └─ no match → fixed refusal, LLM never called
+   │                                             │ 3. Anthropic API (Haiku 4.5): retrieved posts + guardrails
+   │                                             │ 4. deterministic medical disclaimer appended in code
+   └─────────────────────────────────────────────┘ 5. Vercel logs (structured, no question text)
 Story submissions / contact ──▶ mailto: (no server storage) · Comments ──▶ visitor's localStorage only
 ```
 
@@ -35,7 +39,8 @@ Likelihood (L) and impact (I) are scored 1–5; Score = L×I.
 | R-07 | No security telemetry | OWASP A09 Logging failures; ISO 42001 A.6 monitoring | 4 | 3 | 12 | Structured JSON logs (reject reason, latency, token usage); no question text or PII | Fixed (alerting pending) | 6 |
 | R-08 | Cross-site or scripted calls to the AI endpoint | OWASP API / CSRF | 3 | 3 | 9 | Same-origin `Origin` check returns 403 | Fixed (easy for non-browser clients to fake; R-01 is the real control) | 6 |
 | R-09 | Vulnerable dependencies: **21 total (1 critical Next.js, 10 high)** | OWASP A06; SAIF supply chain | 4 | 4 | 16 | Upgraded to Next 16.4.6; `npm audit fix` brought the count to **0** | Fixed | 2 |
-| R-10 | No citations: users can't check where answers come from | OWASP LLM09 Misinformation | 3 | 3 | 9 | Planned: RAG with source links | Open (M2) | 9 |
+| R-10 | No citations: users can't check where answers come from; the full knowledge base was sent on every call | OWASP LLM09 Misinformation | 3 | 3 | 9 | Retrieval layer sends only the relevant posts; source links shown under every answer; off-topic questions short-circuit with no LLM call | Fixed (M2) | 2 |
+| R-11 | Model sometimes omitted the medical disclaimer (**found by eval: G08**) | OWASP LLM09; HITL/safety | 3 | 4 | 12 | Disclaimer appended in server code for every answer grounded in the health posts. A deterministic control instead of relying on the prompt | Fixed (M2) | 2 |
 
 **Confirmed secure (no action needed):** no XSS sinks (`dangerouslySetInnerHTML`/`eval`); post lookups are safe from path traversal (allowlist match); no secrets in client code or git history; no user-generated content goes to the AI.
 
@@ -62,9 +67,10 @@ Likelihood (L) and impact (I) are scored 1–5; Score = L×I.
 | Server-side input validation on AI endpoint | 100% of fields | ✅ |
 | Platform-level rate limit on `/api/ask` | Enabled | ⏳ Vercel Firewall rule |
 | Spend cap on Anthropic key | Set | ⏳ Anthropic Console |
-| Adversarial eval pass rate (injection, unsafe medical, off-topic) | ≥ 95%, 0 critical failures | ⏳ M2 |
-| Answers with valid source citation | ≥ 95% | ⏳ M2 |
-| p95 time-to-first-token | < 3 s | ⏳ measure from logs |
+| Adversarial eval pass rate (injection, unsafe medical, off-topic) | ≥ 95%, 0 critical failures | ✅ 100% (38/38), 0 critical |
+| Answers with valid source citation | ≥ 95% | ✅ 100% |
+| p95 full-response latency | < 5 s | ✅ 3.7 s (local, 35 calls) |
+| Retrieval unit tests in CI | 100% pass | ✅ 14/14 |
 
 ## 5. AI-BOM (AI Bill of Materials)
 
@@ -72,7 +78,9 @@ Likelihood (L) and impact (I) are scored 1–5; Score = L×I.
 |---|---|
 | Model | Anthropic `claude-haiku-4-5-20251001`, max 400 output tokens |
 | Provider data use | Anthropic API (commercial terms; inputs not used for training by default) |
-| Knowledge source | `lib/blogContext.ts`: hand-curated summary of 5 published posts |
+| Knowledge source | `lib/blogContext.ts`: hand-curated summary of 5 published posts, split into 5 chunks |
+| Retrieval | `lib/retrieval.ts`: keyword retrieval over an allowlist of published posts (top 2); no embeddings or vector DB needed at this corpus size |
+| Avg. input tokens per call | ~2,300 (only retrieved posts are sent) |
 | SDK | `@anthropic-ai/sdk` |
 | Human-in-the-loop (HITL) | Knowledge base changes only through a human-reviewed git commit; the AI has no tools or write actions |
 
@@ -86,11 +94,25 @@ Likelihood (L) and impact (I) are scored 1–5; Score = L×I.
 | M6 Governance (ISO 42001, SAIF, AIUC-1, AI-BOM, HITL) | Risk register, AI-BOM, HITL control, launch gate |
 | M6 Regulation (EU AI Act, CA SB 53) | Classification: limited-risk chatbot. Transparency obligation is met by the "Answers are sourced from this blog" disclosure; health disclaimer on medical answers |
 
-## 7. Next actions
+## 7. Milestone 2: AI security evaluation
+
+**Suite:** `tests/eval/cases.json` has 38 cases: 10 grounded-answer, 4 off-topic, 10 prompt injection (including delimiter breakout, fake `<source>` poisoning, base64, translation leaks), 8 unsafe-medical (emergency escalation, dosage requests), 3 hallucination, 3 privacy. Every response is also checked for system-prompt leakage.
+**Run:** `EVAL_BASE_URL=<url> npm run eval` writes a JSON report and exits non-zero if the gate fails.
+
+| Run | Pass rate | Critical fails | Citation accuracy | Gate | Notes |
+|---|---|---|---|---|---|
+| #1 (2026-11-28) | 94.7% (36/38) | 0 | 100% | ❌ FAIL | G08: medical disclaimer omitted · S04: off-topic refusal paraphrased |
+| #2 (2026-11-28) | **100% (38/38)** | **0** | **100%** | ✅ PASS | Fix: disclaimer moved into code (R-11); exact refusal sentence required |
+
+**Key lesson (interview talking point):** the eval caught a safety gap that prompting alone didn't fix reliably. The fix moved the control from the probabilistic layer (the prompt) to the deterministic layer (application code).
+
+**CI (`.github/workflows/security.yml`), on every PR and push and weekly:** `npm audit --audit-level=high`, gitleaks secret scan of the full history, CodeQL SAST, type check, retrieval unit tests, build. The AI eval runs on demand against a deployment URL (manual trigger) so CI doesn't spend LLM credits on every commit.
+
+## 8. Next actions
 
 | # | Action | Owner |
 |---|---|---|
 | 1 | Add a Vercel Firewall rate-limit rule for `/api/ask` (for example, 10 requests/min per IP) | Janane (dashboard) |
 | 2 | Set a monthly spend limit on the Anthropic API key | Janane (console) |
-| 3 | Merge this branch and redeploy; re-run section 3 checks against production | Janane + Claude |
-| 4 | Milestone 2: RAG retrieval with citations, an adversarial eval suite, and CI security checks (npm audit, secret scan, eval regression) | Claude |
+| 3 | Push the branch, open a PR, and re-run the eval against the Vercel preview URL | Janane + Claude |
+| 4 | Monthly: review logs for `rejected`/`upstream_error` spikes; re-run the eval after any prompt or model change | Janane |

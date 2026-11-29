@@ -37,6 +37,7 @@ export default function AskFemi9() {
   const [loading, setLoading] = useState(false);
   const [asked, setAsked] = useState("");
   const [error, setError] = useState("");
+  const [sources, setSources] = useState<{ title: string; url: string }[]>([]);
   const answerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -46,6 +47,7 @@ export default function AskFemi9() {
     setAsked(trimmed);
     setAnswer("");
     setError("");
+    setSources([]);
     setLoading(true);
 
     try {
@@ -59,6 +61,12 @@ export default function AskFemi9() {
         const msg = res.status === 429 || res.status === 400 ? await res.text() : "";
         throw Object.assign(new Error(msg), { userFacing: Boolean(msg) });
       }
+
+      try {
+        const parsed = JSON.parse(decodeURIComponent(res.headers.get("X-Sources") ?? "[]"));
+        // Only accept same-site relative links (defense against header tampering)
+        setSources(Array.isArray(parsed) ? parsed.filter((x) => typeof x?.url === "string" && x.url.startsWith("/posts/") && typeof x?.title === "string") : []);
+      } catch { setSources([]); }
 
       const reader = res.body?.getReader();
       const decoder = new TextDecoder();
@@ -220,6 +228,20 @@ export default function AskFemi9() {
                   {answer}
                   {loading && <TypingDots />}
                 </p>
+              )}
+              {!loading && answer && sources.length > 0 && (
+                <div className="mt-4 pt-3 border-t border-violet-50">
+                  <p className="text-[10px] font-bold tracking-widest uppercase text-gray-400 mb-1.5">Sources</p>
+                  <ul className="flex flex-wrap gap-2">
+                    {sources.map((s) => (
+                      <li key={s.url}>
+                        <a href={s.url} className="text-xs px-2.5 py-1 rounded-full bg-violet-50 text-violet-700 hover:bg-violet-100 underline-offset-2 hover:underline">
+                          {s.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
               {error && (
                 <p className="text-rose-500 text-sm">{error}</p>

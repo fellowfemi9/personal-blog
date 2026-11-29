@@ -4,7 +4,7 @@
 // (see docs/security/README.md, R-01).
 
 const WINDOW_MS = 60_000;
-const MAX_REQUESTS = 8;
+const MAX_REQUESTS = Number(process.env.ASK_RATE_LIMIT_PER_MIN) || 8;
 const hits = new Map<string, number[]>();
 
 export function rateLimit(key: string): { ok: boolean; retryAfter: number } {
