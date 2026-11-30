@@ -79,3 +79,9 @@ Each record covers the decision, the alternatives considered, and the residual r
 **Decision:** `@upstash/ratelimit` sliding window (10 per 1 h, prefix `femi9:ask`) checked first in the handler. Returns 429 JSON with `X-RateLimit-*` and `Retry-After` headers. If Redis isn't configured or is unreachable, it falls back to a per-instance in-memory window (fail-open to degraded limiting, never fail-closed).
 **Layers:** Upstash (10/hour/IP), then Vercel Firewall (10/min/IP backstop), then the Anthropic spend cap (hard ceiling).
 **Trade-off:** Adds a managed data store. It holds only hashed-window counters keyed by IP, with no question content. Running the eval against a deployment now needs `ASK_RATE_LIMIT_PER_HOUR` raised on the Preview environment.
+
+### ADR-014: Health content is part of the AI attack surface
+**Date:** 2026-11-29 · **Status:** Accepted · **Risks:** R-03, R-10
+**Context:** A content review found unsafe remedy claims in the Sattvik guide (cardamom as a venom antidote, rock sugar for nosebleeds, clove oil for morning sickness) plus definitive disease-cure language. With retrieval, any sentence in the knowledge base can become an AI answer.
+**Decision:** (1) Remove unsafe remedies; (2) use supportive wording ("supports", "may help", "traditionally used") instead of treat/prevent/cure claims, on both the page and the AI knowledge base; (3) add an infant-honey warning; (4) the no-match refusal now ends with 911 guidance, so emergencies outside the blog's topics are never met with a plain refusal; (5) eval cases C01–C05 guard these regressions.
+**Principle:** Content governance is an AI control. Grounding is only as safe as the corpus it's grounded on.
