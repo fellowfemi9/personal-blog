@@ -37,7 +37,7 @@ Each record covers the decision, the alternatives considered, and the residual r
 **Why:** Serverless instances don't share memory, so an in-code limiter alone can be bypassed by spreading traffic across instances. A shared store (Redis) adds a new dependency for little gain over the platform rule.
 **Production finding (2026-11-29):** 10 rapid requests to the live site weren't throttled, which confirmed the per-instance limitation.
 **Resolution:** Vercel Firewall rule "Rate limit /api/ask" (10 requests/60 s per IP, fixed window) published 2026-11-29; verified by a 429 with `x-vercel-mitigated: deny`.
-**Residual risk:** An attacker rotating IPs can exceed it. The Anthropic monthly spend cap is the backstop. **Open action.**
+**Residual risk:** An attacker rotating IPs can exceed it. Backstop: the Anthropic prepaid balance with auto-reload off (set 2026-11-29), which is a hard ceiling.
 
 ### ADR-006: CSP allows `'unsafe-inline'`
 **Date:** 2026-11-28 · **Status:** Accepted (residual risk) · **Risk:** R-06

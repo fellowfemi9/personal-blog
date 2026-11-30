@@ -32,7 +32,7 @@ export const LAUNCH_GATES: { gate: string; status: Status }[] = [
   { gate: "Source citation accuracy ≥ 95%", status: "met" },
   { gate: "Automated security checks on every code change", status: "met" },
   { gate: "Platform-level rate limiting (Vercel Firewall)", status: "met" },
-  { gate: "Monthly spend cap on the AI provider account", status: "in-progress" },
+  { gate: "Hard spend ceiling on the AI provider account", status: "met" },
 ];
 
 export const EVAL_SUMMARY = {
