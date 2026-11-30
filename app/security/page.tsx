@@ -136,7 +136,7 @@ export default function SecurityPage() {
           <p>
             Found a security issue or an unsafe AI answer? Please email{" "}
             <a href="mailto:femi9power@gmail.com?subject=Security%20report" className="text-amber-400 underline underline-offset-2">femi9power@gmail.com</a>{" "}
-            with the subject &quot;Security report&quot;. Reports are acknowledged within 3 business days.
+            with the subject &quot;Security report&quot;.
           </p>
         </Section>
       </div>

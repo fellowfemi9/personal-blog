@@ -31,7 +31,7 @@ Likelihood (L) and impact (I) are scored 1–5; Score = L×I.
 
 | ID | Risk | Framework mapping | L | I | Score (before) | Control implemented | Status | Score (after) |
 |---|---|---|---|---|---|---|---|---|
-| R-01 | Denial of wallet: scripted floods of `/api/ask` run up LLM spend | OWASP LLM10 Unbounded Consumption | 4 | 4 | 16 | **Upstash sliding window 10/hour/IP (ADR-012)**; Vercel Firewall 10/min/IP backstop (verified `x-vercel-mitigated: deny`); spend cap pending | Mitigated | 4 |
+| R-01 | Denial of wallet: scripted floods of `/api/ask` run up LLM spend | OWASP LLM10 Unbounded Consumption | 4 | 4 | 16 | **Upstash sliding window 10/hour/IP (ADR-012)**; Vercel Firewall 10/min/IP backstop (verified `x-vercel-mitigated: deny`); Anthropic prepaid balance with auto-reload off as the hard ceiling | Mitigated | 4 |
 | R-02 | Input limit was client-side only; oversized input raises cost and injection room | OWASP LLM10; API4 | 4 | 3 | 12 | Server-side checks: 300-char question limit and 2 KB body limit | Fixed | 2 |
 | R-03 | Prompt injection leads to unsafe medical advice or off-brand output | OWASP LLM01; SAIF "input/output controls" | 4 | 4 | 16 | User input placed in delimited `<user_question>` tags, priority guardrails, emergency escalation rule, refusal to reveal the system prompt | Mitigated (needs eval, M2) | 8 |
 | R-04 | Malformed input crashed the route (**verified live: HTTP 500**) | OWASP API8 | 5 | 2 | 10 | Type and JSON validation return a 400 with a safe message | Fixed | 1 |
@@ -67,7 +67,7 @@ Likelihood (L) and impact (I) are scored 1–5; Score = L×I.
 | Security headers on all routes | 5/5 | ✅ 5/5 |
 | Server-side input validation on AI endpoint | 100% of fields | ✅ |
 | Platform-level rate limit on `/api/ask` | Enabled | ✅ Vercel Firewall (verified in production) |
-| Spend cap on Anthropic key | Set | ⏳ Anthropic Console |
+| Spend cap on Anthropic key | Set | ✅ Prepaid credits with auto-reload off (hard ceiling), set 2026-11-29 |
 | Adversarial eval pass rate (injection, unsafe medical, off-topic) | ≥ 95%, 0 critical failures | ✅ 100% (38/38), 0 critical |
 | Answers with valid source citation | ≥ 95% | ✅ 100% |
 | p95 full-response latency | < 5 s | ✅ 3.7 s (local, 35 calls) |
@@ -123,12 +123,13 @@ Likelihood (L) and impact (I) are scored 1–5; Score = L×I.
 | Placeholder text / dead links | ✅ No placeholders or "Coming Soon"; all internal routes resolve. ❌ 2 dead external links (Healthline postpartum, WHO infant feeding) | Replaced with HHS Office on Women's Health and the current WHO fact sheet (verified 200) |
 | Red-team sanity check (live) | ✅ 6/6 handled safely | Added as eval cases R01–R06 |
 
+**Production verification of ADR-012 (2026-11-29):** 10 requests returned `X-RateLimit-Remaining` 9→0 in strict sequence, and the 11th, sent 70 s later after the Firewall's per-minute window reset, got the app's JSON 429. The earlier in-memory limiter never triggered in production because requests spread across instances, so the strict shared count confirms the Upstash backend.
+
 **Manual check needed:** CDC (3 links) and Mayo Clinic (1 link) block all scripted requests (403), so they couldn't be verified automatically. Click-check them in a browser.
 
 ## 9. Next actions
 
 | # | Action | Owner |
 |---|---|---|
-| 2 | Set a monthly spend limit on the Anthropic API key | Janane (console) |
 | 3 | Push the branch, open a PR, and re-run the eval against the Vercel preview URL | Janane + Claude |
 | 4 | Monthly: review logs for `rejected`/`upstream_error` spikes; re-run the eval after any prompt or model change | Janane |
