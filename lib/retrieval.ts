@@ -11,8 +11,15 @@ export interface Source {
   url: string;
 }
 
+interface Section {
+  text: string; // heading + body, verbatim from the post
+  tf: Map<string, number>;
+  words: number;
+}
+
 interface Chunk extends Source {
-  text: string;
+  header: string; // "SECTION n — TITLE" line
+  sections: Section[];
   tf: Map<string, number>;
   len: number;
   titleTerms: Set<string>;
@@ -67,6 +74,31 @@ export function tokenize(text: string): string[] {
     .map(stem);
 }
 
+const countWords = (t: string) => (t.match(/\S+/g) ?? []).length;
+
+function termFreq(text: string): Map<string, number> {
+  const tf = new Map<string, number>();
+  for (const t of tokenize(text)) tf.set(t, (tf.get(t) ?? 0) + 1);
+  return tf;
+}
+
+// A heading is a standalone line ending in ":" whose first word is ALL CAPS,
+// e.g. "SAFE SLEEP PRACTICES:" or "PREGNANCY REMINDERS (things to avoid):".
+// DOS:/DON'TS: are sub-headings and stay with their parent section.
+const HEADING = /^(?!DOS:|DON'TS:)[A-Z][A-Z'&-]{2,}\b[^\n]{0,80}:\s*$/;
+
+function splitSections(body: string): Section[] {
+  const out: string[][] = [];
+  for (const line of body.split("\n")) {
+    if (HEADING.test(line) || out.length === 0) out.push([]);
+    out[out.length - 1].push(line);
+  }
+  return out
+    .map((lines) => lines.join("\n").trim())
+    .filter(Boolean)
+    .map((text) => ({ text, tf: termFreq(text), words: countWords(text) }));
+}
+
 function parse(): { preamble: string; chunks: Chunk[] } {
   const parts = BLOG_CONTEXT.split(/═+\s*\nSECTION (\d+) — /);
   // parts: [preamble, num, body, num, body, ...]
@@ -83,11 +115,12 @@ function parse(): { preamble: string; chunks: Chunk[] } {
       .replace(/━+\s*\nEND OF BLOG CONTENT[\s\S]*$/, "")
       .replace(/═+\s*$/, "")
       .trim();
-    const tf = new Map<string, number>();
-    for (const t of tokenize(meta.title + " " + text)) tf.set(t, (tf.get(t) ?? 0) + 1);
+    const tf = termFreq(meta.title + " " + text);
     let len = 0;
     for (const n of tf.values()) len += n;
-    chunks.push({ id, ...meta, text, tf, len, titleTerms: new Set(tokenize(meta.title)) });
+    const [header, ...rest] = text.split("\n");
+    const body = rest.join("\n").replace(/^═+\s*/, "");
+    chunks.push({ id, ...meta, header: header.trim(), sections: splitSections(body), tf, len, titleTerms: new Set(tokenize(meta.title)) });
   }
   return { preamble, chunks };
 }
@@ -108,12 +141,20 @@ const idf = (t: string) => {
 };
 export const ALL_SOURCES: Source[] = CHUNKS.map(({ id, title, url }) => ({ id, title, url }));
 
+// Static assistant instructions (role + rules). Identical on every request, so the
+// API route sends them in the cacheable system block ahead of the retrieved content.
+export const INSTRUCTIONS = PREAMBLE;
+
 export interface Retrieval {
   sources: Source[];
-  context: string;
+  context: string; // retrieved sections only — changes per question
 }
 
 const MAX_CHUNKS = 1; // see ADR-002: single best source keeps citations exact
+// Section-level context: send only the most relevant 1–2 headed sections of the
+// cited post instead of the whole post, to keep input tokens low.
+const MAX_SECTIONS = 2;
+const MAX_CONTEXT_WORDS = 700;
 
 export function retrieve(question: string): Retrieval {
   // Query terms with weights: words the user typed = 1, synonym expansions = 0.5
@@ -144,13 +185,53 @@ export function retrieve(question: string): Retrieval {
 
   return {
     sources: selected.map(({ id, title, url }) => ({ id, title, url })),
-    context: buildContext(selected),
+    context: buildContext(selected.map((c) => ({ c, sections: pickSections(c, q) }))),
   };
 }
 
-function buildContext(chunks: Chunk[]): string {
-  const body = chunks.length
-    ? chunks.map((c) => `<source id="${c.id}" title="${c.title}">\n${c.text}\n</source>`).join("\n\n")
+// Rank the cited post's sections against the query (BM25 within the post) and keep
+// the top MAX_SECTIONS that fit in MAX_CONTEXT_WORDS, in their original order.
+function pickSections(c: Chunk, q: Map<string, number>): Section[] {
+  const secs = c.sections;
+  const n = secs.length;
+  const avg = secs.reduce((a, s) => a + s.words, 0) / (n || 1);
+  const df = new Map<string, number>();
+  for (const s of secs) for (const t of s.tf.keys()) df.set(t, (df.get(t) ?? 0) + 1);
+
+  const ranked = secs
+    .map((s, i) => {
+      let score = 0;
+      for (const [t, w] of q) {
+        const f = s.tf.get(t);
+        if (!f) continue;
+        const d = df.get(t) ?? 0;
+        score += w * Math.log(1 + (n - d + 0.5) / (d + 0.5)) * (f * (K1 + 1)) / (f + K1 * (1 - B + (B * s.words) / avg));
+      }
+      return { s, i, score };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score);
+
+  // Post matched on its title only: fall back to its opening section.
+  const candidates = ranked.length ? ranked : secs.slice(0, 1).map((s, i) => ({ s, i, score: 0 }));
+
+  const picked: { s: Section; i: number }[] = [];
+  let words = 0;
+  for (const x of candidates) {
+    if (picked.length >= MAX_SECTIONS) break;
+    // Always keep the best section; add a runner-up only if it fits the word cap.
+    if (picked.length && words + x.s.words > MAX_CONTEXT_WORDS) continue;
+    picked.push(x);
+    words += x.s.words;
+  }
+  return picked.sort((a, b) => a.i - b.i).map((x) => x.s);
+}
+
+function buildContext(picks: { c: Chunk; sections: Section[] }[]): string {
+  const body = picks.length
+    ? picks
+        .map(({ c, sections }) => `<source id="${c.id}" title="${c.title}">\n${c.header}\n\n${sections.map((s) => s.text).join("\n\n")}\n</source>`)
+        .join("\n\n")
     : "(No blog content matched this question.)";
-  return `${PREAMBLE}\n\nRETRIEVED BLOG CONTENT (answer ONLY from this):\n${body}`;
+  return `RETRIEVED BLOG CONTENT (answer ONLY from this):\n${body}`;
 }

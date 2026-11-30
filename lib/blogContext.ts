@@ -119,60 +119,63 @@ Items: inner layer clothes, outer layer (winter babies), blanket for car seat, m
 POSTPARTUM ESSENTIALS (First Few Weeks):
 - Sanitary pads for 4–6 weeks; soft cotton pads best
 - Mesh/stretch panties (use hospital-provided first)
-- Rubber sheets for bed protection
-- Postpartum waistband — wear continuously for first 40 days
+- Waterproof bed pads or mattress protector for mom's bed (postpartum bleeding)
+- Postpartum waistband — supportive in the first weeks; wear snug, not tight, remove if painful; check fit and timing with a doctor or pelvic floor specialist, especially after a C-section or with pelvic floor concerns
 - Peri bottle for cleaning (especially important with stitches)
-- Healthy snacks for night nursing; fennel seed water supports lactation
+- Healthy snacks for night nursing; fennel seed water is a traditional nursing drink
 
 BREASTFEEDING & PUMPING:
 - Double electric breast pump (check flange size; most insurance covers it)
 - Hands-free pumping bra + battery pack for travel
-- Dr. Browns storage bottles; breastmilk storage bags (some insurance provides free)
-- Formula backup — Bobbie organic recommended
+- Dr. Brown's storage bottles; breastmilk storage bags (some insurance provides free)
+- Formula backup — the author used Bobbie Organic; ask your pediatrician which formula is right for your baby
 - Nipple cream — lanolin (hospital) or Earth Mama organic butter
 - Bottle sterilizer — Papablic; BPA-free bottles + bottle brush + mild liquid
 - Firm nursing pillow + rocking chair + step stool for posture
 - Pump 30 mins per session; hydrate every 10 mins; never go more than 3 hours between sessions
 - Start on low stimulation mode first 3 mins; increase to comfortable level after letdown (15 mins); reduce back to low final 3 mins
 - Aim for 9–10 sessions per day including overnight
-- Target minimum 8 oz per session by day 4
+- Milk volume builds gradually and varies widely; early days may bring only small amounts of colostrum. Consult a lactation consultant about supply, comfort, or pain (flange size or latch may need adjusting)
 - Download a pump log app to track output
 
 BABY ESSENTIALS CHECKLIST:
-- Bassinet or mini crib with fitted sheets only
+- Bassinet or mini crib with fitted sheets only. Safe sleep: baby on their back on a firm, flat mattress with only a fitted sheet and nothing else inside
+- Baby nest or lounger: supervised awake time only, never for sleep
+- Waterproof crib mattress protector, fitted snugly under the crib sheet
 - ~500 newborn diapers + size 1 (Pampers Sensitive recommended)
 - Gentle, fragrance-free wipes
 - Changing pad, changing table, diaper pail
 - Hypoallergenic, fragrance-free detergent for all baby laundry
-- Swaddle blankets and sleep sacks
+- Swaddle blankets and sleep sacks: stop swaddling once baby shows signs of trying to roll (often around 2 months), then use an arms-free sleep sack; always back to sleep
 - Burp cloths and hooded towels
-- White noise machine
+- White noise machine (optional): low volume, placed well away from the bassinet or crib
 - Grooming kit (Fridababy recommended)
-- Armpit thermometer (fever above 99°F = contact doctor)
+- Thermometer: under 3 months, 100.4°F (38°C) or higher is a fever, so call the pediatrician right away; rectal readings are most accurate for young infants, so ask your pediatrician which method to use
 - Baby Tylenol — consult doctor before first use
 - Vitamin D drops (important for breastfed babies)
 - Nasal saline drops
-- Humidifier
+- Cool-mist humidifier, out of baby's reach; avoid hot-steam vaporizers (burn risk); no menthol or camphor rubs on young infants unless the pediatrician approves
 - Playpen and activity mat (from 2 weeks)
+- Tummy time pillow: supervised, awake tummy time only; never for sleep
 - Baby bathtub
 - Paraben/phthalate/sulfate-free body wash and mild lotion
 - Diaper bag with travel essentials
 - High chair (for when solids start around 6 months)
 
 SOUTH INDIAN POSTPARTUM PANTRY — 8 Power Ingredients:
-1. Moringa leaves — nutrient-dense; high iron and calcium; fights postpartum anemia and supports bone density
-2. Garlic — galactagogue; stimulates prolactin for milk production; antibacterial
-3. Fenugreek seeds — hormonal regulator; mimics estrogen to support milk duct growth
+1. Moringa leaves — nutrient-dense; rich in iron and calcium to support postpartum energy and bone health
+2. Garlic — traditional galactagogue, used to support milk supply
+3. Fenugreek seeds — traditional galactagogue; check with a lactation consultant or provider first (can lower blood sugar; possible reaction with peanut or chickpea allergy)
 4. Black pepper — bioavailability booster; enhances absorption of other nutrients
-5. Fennel seeds — antispasmodic; reduces infant colic and gas when passed through breast milk
+5. Fennel seeds — traditionally used to ease gas and bloating
 6. Sesame seeds — structural support; zinc and healthy fats for skin elasticity
-7. Cumin seeds — digestive catalyst; reduces postpartum bloating
-8. Turmeric — anti-inflammatory; reduces uterine inflammation postpartum
+7. Cumin seeds — traditionally used to support digestion and ease bloating
+8. Turmeric — curcumin is an antioxidant traditionally used to support recovery
 
 Strategic Workflows (Power Clusters):
-- Lactation Trigger: Moringa + Garlic + Fenugreek — consume weeks 2–6 while supply is establishing
-- Digestive Defense: Black Pepper + Cumin + Fennel + Ajwain — use in every meal during first 14 days
-- Structural Rebuild: Ghee + Sesame + Nuts — healthy fats to lubricate relaxin-affected joints
+- Lactation Support Trio: Moringa + Garlic + Fenugreek — traditionally eaten weeks 2–6; frequent, effective feeding or pumping matters most; check with a lactation consultant before using fenugreek or other herbs
+- Digestive Defense: Black Pepper + Cumin + Fennel + Ajwain — use in meals during the first 14 days
+- Structural Rebuild: Ghee + Sesame + Nuts — healthy fats that support recovery
 
 ═══════════════════════════════
 SECTION 3 — BABY'S FIRST YEAR
@@ -224,6 +227,8 @@ PARENTING WELLBEING:
 SECTION 4 — SATTVIK WAY OF EATING
 ═══════════════════════════════
 
+SCOPE: For normal, healthy adults; not specific to pregnancy or postpartum (see Sections 1 and 2 and the user's healthcare provider). Food tolerances and allergies vary (e.g., peanuts, nuts, seeds). Whole nuts and seeds are a choking hazard for young children; serve ground or as smooth butters.
+
 COOKING METHODS & PRINCIPLES:
 - Steamed food is preferred over fried; use clay pots to avoid metal leaching
 - Drinking water stored in a copper vessel (6–8 hours) is a traditional practice
@@ -272,34 +277,43 @@ SECTION 5 — TRAVELING WITH A NEWBORN
 ═══════════════════════════════
 
 CAR TRAVEL ESSENTIALS:
-Window shades, backseat mirror, portable sound machine, emergency kit (dish soap, trash bags, change of clothes), battery-operated fan for cooling.
+Window shades; backseat mirror attached to the vehicle headrest (never the car seat); portable sound machine at low volume, away from baby's head; emergency kit (dish soap, trash bags, change of clothes); battery-operated fan mounted out of baby's reach.
 
-TWO-HOUR CAR SEAT RULE: Pediatricians recommend newborns do not stay in a car seat longer than 2 hours to prevent breathing issues. Pull over and take breaks.
+TWO-HOUR CAR SEAT RULE: A common guideline is to keep newborns in a car seat no more than about 2 hours at a time, because the semi-upright position can affect a young baby's breathing. Take frequent breaks and ask your pediatrician what's right for your baby, especially if born early.
 
 CAR SEAT SAFETY (Medical):
 - Rear-facing only for newborns and young infants
-- Chest clip must be at armpit level — never at stomach or neck (choking hazard)
+- Chest clip must be at armpit level — never at stomach or neck
 - Ensure correct angle using the built-in level indicator
+- Never attach aftermarket add-ons (inserts, strap covers, mirrors, covers between baby and the straps) to the seat or harness; they aren't crash-tested with your seat
+- Blankets go over the buckled harness, never under the straps, and away from baby's face
 
 FLIGHT ESSENTIALS:
-- Gate-check bags for stroller and car seat protection (free of charge, don't count as luggage)
+- Gate-check bags for stroller and car seat (remove before baby rides in the seat)
 - Cushioned changing pad and extra wipes
 - Pack planned feedings plus 2 extra in case of tarmac delays
 - Multiple sizes of Ziploc bags; nursing cover or infinity scarf; pacifier clips
-- Birth certificate (digital and physical) — required for some lap-child airline registrations
+- Birth certificate (digital and physical) — some airlines require proof of age for lap children
 
 TSA RULES:
-- Breast milk, formula, and infant juice are allowed in quantities larger than 3.4 oz; declare at security
-- Stroller and car seat gate-check are free
+- Breast milk, formula, infant juice, and the ice packs or gel packs keeping them cool are allowed in quantities larger than 3.4 oz; tell the officer at the start of screening
+- TSA may open, X-ray, or test these items, so pack them in a clear, easy-to-reach pouch
+- Most airlines gate-check one stroller and one car seat free, but rules vary; confirm with your airline before flying
+
+HEALTH & MEDICATION:
+- Ask your pediatrician before using insect repellent (not recommended under 2 months; use mosquito netting instead)
+- Ask your pediatrician before giving any medicine (such as infant Tylenol) or nasal spray; dosing depends on age and weight
+- Keep cash, coins, and small items out of baby's reach
 
 SAFETY WARNINGS:
 - Babies cannot intentionally pop their ears; encourage sucking (feeding, pacifier) during takeoff and landing
 - Cabin pressure changes can trigger blowout diapers — always pack a full change of clothes in your carry-on
 - Wipe tray tables and armrests; avoid baby touching seatback pockets (germiest area on a plane)
-- FAA recommends babies have their own seat with car restraint (even though under-2 fly free as lap children)
+- The FAA recommends a separate seat with an FAA-approved Child Restraint System (CRS) — a car seat labeled for aircraft use — even though under-2s can fly as lap children; lap-infant rules vary by airline
 
 BOOKING TIPS:
 - Window seat: privacy for breastfeeding; aisle seat: easier to walk a fussy baby or reach bathroom
+- Confirm lap-infant, car seat, and gate-check policies directly with your airline before flying
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 END OF BLOG CONTENT

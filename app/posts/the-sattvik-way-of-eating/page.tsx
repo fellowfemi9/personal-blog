@@ -275,7 +275,7 @@ const NUTRIENT_TABLE = [
   },
   {
     nutrient: "Folate",
-    emoji: "🤰",
+    emoji: "🥬",
     color: "pink",
     benefit: "Supports cell growth; ask your provider about folic acid if planning a pregnancy",
     foods: [
@@ -289,10 +289,10 @@ const NUTRIENT_TABLE = [
     ],
   },
   {
-    nutrient: "Blood Sugar Control",
-    emoji: "🩺",
+    nutrient: "Steady Blood Sugar",
+    emoji: "🌾",
     color: "blue",
-    benefit: "Supports steady blood sugar levels",
+    benefit: "Supports healthy blood-sugar habits alongside medical care",
     foods: [
       { name: "Bitter Gourd", pic: "🥒" },
       { name: "Coriander", pic: "🌿" },
@@ -307,10 +307,10 @@ const NUTRIENT_TABLE = [
     ],
   },
   {
-    nutrient: "Cholesterol Reduction",
+    nutrient: "Healthy Cholesterol",
     emoji: "❤️",
     color: "rose",
-    benefit: "Supports heart health & healthy cholesterol levels",
+    benefit: "Supports healthy cholesterol levels as part of a balanced diet",
     foods: [
       { name: "Coriander", pic: "🌿" },
       { name: "Cabbage", pic: "🥬" },
@@ -359,7 +359,7 @@ const NUTRIENT_TABLE = [
     nutrient: "Anti-Inflammatory",
     emoji: "🌊",
     color: "teal",
-    benefit: "Reduces body inflammation, supports joint & immune health",
+    benefit: "Foods traditionally valued for calming inflammation; support joint & immune health",
     foods: [
       { name: "Mustard Oil", pic: "🫙" },
       { name: "Sabja Seeds", pic: "🌱" },
@@ -388,7 +388,7 @@ const NUTRIENT_TABLE = [
     nutrient: "Magnesium",
     emoji: "😴",
     color: "indigo",
-    benefit: "Promotes sleep, reduces inflammation, supports nerve function",
+    benefit: "Supports restful sleep, muscle and nerve function",
     foods: [
       { name: "Peanut", pic: "🥜" },
       { name: "Melon", pic: "🍈" },
@@ -456,7 +456,8 @@ export default function SattvikPage() {
   }
 
   const totalItems = SECTIONS.reduce((a, s) => a + s.items.length, 0);
-  const totalChecked = Object.values(checked).filter(Boolean).length;
+  // Count only keys for current items, so stale localStorage entries can't inflate the counter.
+  const totalChecked = SECTIONS.reduce((a, s) => a + s.items.filter((_, i) => checked[`${s.id}-${i}`]).length, 0);
   const overallPct = Math.round((totalChecked / totalItems) * 100);
 
   if (!loaded) return null;
@@ -522,7 +523,12 @@ export default function SattvikPage() {
         {/* Nutrient Table */}
         {activeTab === "nutrients" && (
           <div>
-            <p className="text-sm text-gray-500 mb-6">Foods grouped by their key nutrients — tap any card to explore.</p>
+            <p className="text-sm text-gray-500 mb-3">Foods grouped by their key nutrients — tap any card to explore.</p>
+            <p className="text-sm text-gray-600 mb-6 rounded-xl border border-emerald-200 bg-white/70 px-4 py-3 leading-relaxed">
+              Food tolerances and allergies vary — skip anything you&apos;re allergic to, such as peanuts or other nuts and seeds. Whole nuts and seeds are a choking hazard for young children, so serve them ground or as smooth butters. Pregnant or postpartum? This matrix isn&apos;t obstetric nutrition advice — see{" "}
+              <Link href="/posts/hey-pregnant-mama" className="underline text-emerald-700">Hey Pregnant Mama</Link> and{" "}
+              <Link href="/posts/after-baby" className="underline text-emerald-700">After Baby</Link>, and check with your healthcare provider.
+            </p>
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
               {NUTRIENT_TABLE.map((n) => {
                 const c = NUTRIENT_COLORS[n.color];

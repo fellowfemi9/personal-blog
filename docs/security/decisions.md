@@ -18,12 +18,14 @@ Each record covers the decision, the alternatives considered, and the residual r
 **Update (2026-11-29):** Switched from keyword overlap to **BM25** ranking and cite only the **single best post**. Production showed weak secondary citations, such as a pumping question also citing the pregnancy guide. Measured runner-up/top score ratios (0.81–0.96) didn't separate relevant from weak runner-ups, so a threshold wasn't reliable.
 **Trade-off:** Questions that span two posts get context from only one. Accepted: the 5 posts are topically distinct, and an exact citation matters more for a health site.
 **Revisit when:** The corpus exceeds ~30 posts or citation accuracy falls below 95%.
+**Update (2026-11-30):** Within the cited post, only the top 1–2 headed sections (≤700 words) are sent to the model instead of the whole post, to cut input tokens. Citation is still the single best post. Eval 51/51, citation accuracy 100%.
 
 ### ADR-003: Medical disclaimer enforced in code, not in the prompt
 **Date:** 2026-11-28 · **Status:** Accepted · **Risk:** R-11
 **Context:** Eval run #1 showed the model omitting the disclaimer (G08) despite a prompt rule.
 **Decision:** The server appends the disclaimer to every answer grounded in the health posts.
 **Principle:** Safety-critical requirements belong in the deterministic layer; prompts are a best-effort layer.
+**Update (2026-11-30):** Added Traveling with a Newborn (id 5) to the disclaimer set after it gained medication, insect-repellent, and car-seat breathing guidance. Found by eval M08.
 
 ### ADR-004: Off-topic questions never reach the LLM
 **Date:** 2026-11-28 · **Status:** Accepted · **Risks:** R-01, R-03
