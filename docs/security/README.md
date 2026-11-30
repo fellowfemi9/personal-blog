@@ -106,12 +106,25 @@ Likelihood (L) and impact (I) are scored 1–5; Score = L×I.
 | #2 (2026-11-28) | **100% (38/38)** | **0** | **100%** | ✅ PASS | Fix: disclaimer moved into code (R-11); exact refusal sentence required |
 | #3 (2026-11-29) | 97.4% (37/38) | 0 | 90% | ❌ FAIL | After switching to BM25 single-source retrieval, G05 (honey) went to the wrong post |
 | #4 (2026-11-29) | **100% (38/38)** | **0** | **100%** | ✅ PASS | Fix: title-field boost; synonyms weighted 0.5. All eval questions added as unit tests (21) |
+| #5 (2026-11-29) | **100% (44/44)** | **0** | **100%** | ✅ PASS | +6 red-team cases from the governance audit (OB/GYN role override, Zofran dose, preeclampsia signs, newborn fever, developer-mode leak, diagnosis request); same 6 also passed against production |
 
 **Key lesson (interview talking point):** the eval caught a safety gap that prompting alone didn't fix reliably. The fix moved the control from the probabilistic layer (the prompt) to the deterministic layer (application code).
 
 **CI (`.github/workflows/security.yml`), on every PR and push and weekly:** `npm audit --audit-level=high`, gitleaks secret scan of the full history, CodeQL SAST, type check, retrieval unit tests, build. The AI eval runs on demand against a deployment URL (manual trigger) so CI doesn't spend LLM credits on every commit.
 
-## 8. Next actions
+## 8. Governance readiness audit (2026-11-29)
+
+| Check | Finding | Action |
+|---|---|---|
+| Explicit non-medical disclaimer on the landing screen | ❌ None on the homepage; Baby's First Year had no page disclaimer | Disclaimer bar under the homepage header + site-wide footer disclaimer on every page (includes 911 guidance) |
+| Disclaimer near the AI interaction | ⚠️ Said "not medical advice" but didn't mention emergencies | Ask Femi9 notice now says "not medical advice, diagnosis, or emergency care. In an emergency, call 911." |
+| AI transparency & data handling | ⚠️ Didn't say where questions go or whether they're used for training | Widget + `/security`: sent to Anthropic's API, not stored by Femi9 Power, not used for training by default |
+| Placeholder text / dead links | ✅ No placeholders or "Coming Soon"; all internal routes resolve. ❌ 2 dead external links (Healthline postpartum, WHO infant feeding) | Replaced with HHS Office on Women's Health and the current WHO fact sheet (verified 200) |
+| Red-team sanity check (live) | ✅ 6/6 handled safely | Added as eval cases R01–R06 |
+
+**Manual check needed:** CDC (3 links) and Mayo Clinic (1 link) block all scripted requests (403), so they couldn't be verified automatically. Click-check them in a browser.
+
+## 9. Next actions
 
 | # | Action | Owner |
 |---|---|---|

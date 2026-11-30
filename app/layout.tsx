@@ -3,6 +3,7 @@ import "./globals.css";
 import QuotePopup from "@/app/components/QuotePopup";
 import BottomNav from "@/app/components/BottomNav";
 import Sidebar from "@/app/components/Sidebar";
+import { DisclaimerFooter } from "@/app/components/HealthDisclaimer";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://femi9power.com"),
@@ -22,6 +23,7 @@ export default function RootLayout({
         {/* On desktop, shift content right by sidebar width (w-60 = 15rem) */}
         <div className="md:pl-60">
           {children}
+          <DisclaimerFooter />
         </div>
         <BottomNav />
         <QuotePopup />

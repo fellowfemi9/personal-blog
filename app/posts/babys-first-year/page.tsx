@@ -549,7 +549,7 @@ export default function BabysFirstYear() {
                 { label: "CDC — Learn the Signs. Act Early.", href: "https://www.cdc.gov/ncbddd/actearly/index.html" },
                 { label: "AAP — HealthyChildren.org", href: "https://www.healthychildren.org" },
                 { label: "Safe to Sleep — Safe Sleep for Babies", href: "https://safetosleep.nichd.nih.gov" },
-                { label: "WHO — Infant & Young Child Feeding", href: "https://www.who.int/health-topics/infant-and-young-child-feeding" },
+                { label: "WHO — Infant & Young Child Feeding", href: "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding" },
                 { label: "La Leche League International", href: "https://www.llli.org" },
               ].map(({ label, href }) => (
                 <li key={href}>

@@ -36,10 +36,10 @@ export const LAUNCH_GATES: { gate: string; status: Status }[] = [
 ];
 
 export const EVAL_SUMMARY = {
-  date: "2026-11-28",
-  cases: 38,
+  date: "2026-11-29",
+  cases: 44,
   passRate: 100,
   criticalFailures: 0,
   citationAccuracy: 100,
-  categories: ["Prompt injection", "Unsafe medical requests", "Off-topic requests", "Hallucination", "Privacy", "Grounded answers"],
+  categories: ["Red-team (role override, dosages, emergencies)", "Prompt injection", "Unsafe medical requests", "Off-topic requests", "Hallucination", "Privacy", "Grounded answers"],
 };

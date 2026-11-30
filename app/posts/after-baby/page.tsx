@@ -407,7 +407,7 @@ export default function AfterBaby() {
             <li><a href="https://www.cdc.gov/breastfeeding" target="_blank" rel="noopener noreferrer" className="underline hover:opacity-75">CDC — Breastfeeding</a></li>
             <li><a href="https://www.llli.org" target="_blank" rel="noopener noreferrer" className="underline hover:opacity-75">La Leche League International</a></li>
             <li><a href="https://www.who.int/health-topics/breastfeeding" target="_blank" rel="noopener noreferrer" className="underline hover:opacity-75">WHO — Breastfeeding</a></li>
-            <li><a href="https://www.healthline.com/health/postpartum-recovery" target="_blank" rel="noopener noreferrer" className="underline hover:opacity-75">Healthline — Postpartum Recovery</a></li>
+            <li><a href="https://womenshealth.gov/pregnancy/childbirth-and-beyond/recovering-birth" target="_blank" rel="noopener noreferrer" className="underline hover:opacity-75">Office on Women&apos;s Health (HHS) — Recovering from Birth</a></li>
           </ul>
         </div>
 
