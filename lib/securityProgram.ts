@@ -18,7 +18,7 @@ export const AI_BOM = {
   retrieval: { method: "BM25 ranking over an allowlist of published posts", topK: 1 },
   tools: [] as string[],
   autonomousActions: "It takes no actions on its own and can only return text",
-  dataRetention: "Questions are not stored or logged by Femi9 Power",
+  dataRetention: "Femi9 Power saves no question text (logs hold metadata only); Anthropic may retain API data for a limited period for safety monitoring; excluded from training by default",
   frameworks: ["OWASP Top 10 for LLM Applications (2025)", "Google SAIF", "ISO/IEC 42001", "EU AI Act Art. 50 (transparency)"],
 };
 

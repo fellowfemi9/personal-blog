@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { retrieve } from "@/lib/retrieval";
 import { rateLimit } from "@/lib/rateLimit";
+import { sanitizeQuestion } from "@/lib/sanitize";
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
@@ -85,7 +86,7 @@ export async function POST(req: Request) {
     return new Response("Please enter a question.", { status: 400 });
   }
 
-  const trimmed = question.trim();
+  const trimmed = sanitizeQuestion(question);
   if (trimmed.length > MAX_QUESTION_CHARS) {
     log("rejected", { reason: "question_too_long", chars: trimmed.length });
     return new Response(`Questions must be ${MAX_QUESTION_CHARS} characters or fewer.`, { status: 400 });
