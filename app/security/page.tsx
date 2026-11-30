@@ -21,7 +21,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 const DATA = [
   ["Blog content", "Public", "The only information the AI assistant can see"],
-  ["Your questions to Ask Femi9", "Private", "Sent to the AI provider to generate an answer; never stored or logged by Femi9 Power"],
+  ["Your questions to Ask Femi9", "Private", "Sent to Anthropic's Claude API solely to generate the answer. Femi9 Power does not save questions in any database or analytics, and its logs record only request metadata (never question text). Please don't enter names, contact details, or medical records."],
   ["Shared stories & contact messages", "Private", "Sent by email only; never stored on the site or shown to the AI"],
   ["Comments & checklist progress", "Private", "Saved only in your own browser"],
 ];
@@ -58,9 +58,11 @@ export default function SecurityPage() {
           </p>
           <p>{AI_BOM.autonomousActions}. It has no access to tools, accounts, or the internet.</p>
           <p>
-            <strong className="text-white">Where your question goes:</strong> it is sent to Anthropic&apos;s API to
-            generate the answer. Femi9 Power does not store or log question text. Under Anthropic&apos;s commercial
-            terms, API inputs and outputs are not used to train its models by default.
+            <strong className="text-white">Where your question goes:</strong> it is sent to Anthropic&apos;s Claude API
+            solely to generate the answer. Femi9 Power does not save question text in any database, analytics, or
+            application log. Anthropic may retain API data for a limited period for safety and abuse monitoring, as
+            described in its privacy policy, and under its commercial terms API inputs and outputs are not used to
+            train its models by default.
           </p>
         </Section>
 

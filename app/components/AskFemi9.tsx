@@ -141,7 +141,7 @@ export default function AskFemi9() {
           <p className="text-white/40 text-xs mt-1 mb-4">
             AI-generated answers, sourced only from this blog. Educational only: not medical advice, diagnosis, or emergency care. In an emergency, call 911.
             <br />
-            Your question is sent to Anthropic&apos;s Claude API to write the answer. Femi9 Power doesn&apos;t store it, and Anthropic doesn&apos;t use API data to train its models by default.{" "}
+            Please don&apos;t enter names, contact details, or personal medical records. Your question is sent to Anthropic&apos;s Claude API only to write the answer; Femi9 Power doesn&apos;t save it, and it isn&apos;t used to train AI models.{" "}
             <a href="/security" className="underline underline-offset-2 hover:text-white/70">How this AI works</a>
           </p>
         </div>

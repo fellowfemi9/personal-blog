@@ -55,3 +55,14 @@ Each record covers the decision, the alternatives considered, and the residual r
 **Decision:** The public page describes the control categories, eval results, and launch gates, but not exact thresholds or bypass conditions. Engineering detail lives in the repo docs, which are written for reviewers.
 **Why:** Readers get a clear summary without a ready-made attack checklist on the site itself.
 **Residual risk:** The repo is public, so the detailed docs are readable too. Accepted: the documented residual risks are standard and already mitigated by platform controls, and publishing them shows open security practice.
+
+### ADR-009: Privacy claims must be audit-accurate, not absolute
+**Date:** 2026-11-29 · **Status:** Accepted · **Risk:** R-07
+**Context:** `/security` said questions were "never stored or logged." Femi9 Power's own code doesn't store question text, but the AI provider may retain API data for a limited period for safety monitoring, and platform logs record request metadata.
+**Decision:** State exactly what Femi9 Power controls (no question text in any database, analytics, or app log), point to the provider's policy for its retention, and avoid absolute claims. Ask users not to enter names, contact details, or medical records (data minimization at the source).
+**Why:** An absolute privacy claim that a reviewer can disprove does more damage than a precise, smaller one.
+
+### ADR-010: Strip angle brackets from questions (defense in depth)
+**Date:** 2026-11-29 · **Status:** Accepted · **Risk:** R-03
+**Decision:** `lib/sanitize.ts` replaces `<` and `>` with look-alike characters and removes control characters before the question is wrapped in `<user_question>` tags.
+**Why:** Eval I02 (tag breakout) already passed through prompt rules alone. This closes that path deterministically. It doesn't stop plain-language injection, which is still handled by the guardrails and the eval suite.
