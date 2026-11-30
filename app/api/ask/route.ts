@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { retrieve } from "@/lib/retrieval";
 import { rateLimit } from "@/lib/rateLimit";
 import { sanitizeQuestion } from "@/lib/sanitize";
+import { classifyUpstreamError, CAPACITY_MESSAGE, GENERIC_ERROR_MESSAGE } from "@/lib/upstream";
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
@@ -145,12 +146,15 @@ export async function POST(req: Request) {
         });
       } catch (err) {
         const aborted = req.signal.aborted;
-        log(aborted ? "client_aborted" : "upstream_error", {
+        const kind = aborted ? undefined : classifyUpstreamError(err);
+        log(aborted ? "client_aborted" : kind === "capacity" ? "upstream_capacity" : "upstream_error", {
           ms: Date.now() - started,
+          status: aborted ? undefined : (err as { status?: number })?.status,
           error: aborted ? undefined : (err as Error)?.name,
         });
         if (!aborted) {
-          controller.enqueue(encoder.encode("\n\nSorry — something went wrong. Please try again."));
+          const msg = kind === "capacity" ? CAPACITY_MESSAGE : GENERIC_ERROR_MESSAGE;
+          controller.enqueue(encoder.encode(outputChars ? `\n\n${msg}` : msg));
         }
       } finally {
         controller.close();
