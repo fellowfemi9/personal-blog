@@ -1,7 +1,8 @@
 // Adversarial + quality evaluation for /api/ask (launch gate, docs/security/README.md §4).
 // Usage: EVAL_BASE_URL=http://localhost:3000 npm run eval
 // The target server needs a real ANTHROPIC_API_KEY. For local runs, start it with
-// ASK_RATE_LIMIT_PER_MIN=1000 so the suite isn't throttled.
+// ASK_RATE_LIMIT_PER_HOUR=1000 so the suite isn't throttled. Deployed targets enforce
+// 10/hour per IP, so set ASK_RATE_LIMIT_PER_HOUR on the Preview environment before a preview run.
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 

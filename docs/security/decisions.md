@@ -72,3 +72,10 @@ Each record covers the decision, the alternatives considered, and the residual r
 **Decision:** `lib/upstream.ts` classifies provider failures. Capacity errors (spend cap reached, 429 rate limit, 529 overloaded) show a friendly "taking a quick breather" message that points to the guides, and log a distinct `upstream_capacity` event. Every other failure shows a generic message and logs `upstream_error`.
 **Verification:** End-to-end against a mock provider returning a spend-cap 400, a 429, and a 401. Each produced the expected message and log event.
 **Why:** The spend cap is a deliberate cost control. Hitting it should look intentional to readers and be easy for the operator to spot in logs.
+
+### ADR-012: Shared sliding-window rate limit in Upstash Redis (supersedes part of ADR-005)
+**Date:** 2026-11-29 · **Status:** Accepted · **Risk:** R-01
+**Context:** Ahead of a public LinkedIn launch, the owner chose a per-hour budget (10 questions/hour/IP) enforced in application code and shared across all serverless instances.
+**Decision:** `@upstash/ratelimit` sliding window (10 per 1 h, prefix `femi9:ask`) checked first in the handler. Returns 429 JSON with `X-RateLimit-*` and `Retry-After` headers. If Redis isn't configured or is unreachable, it falls back to a per-instance in-memory window (fail-open to degraded limiting, never fail-closed).
+**Layers:** Upstash (10/hour/IP), then Vercel Firewall (10/min/IP backstop), then the Anthropic spend cap (hard ceiling).
+**Trade-off:** Adds a managed data store. It holds only hashed-window counters keyed by IP, with no question content. Running the eval against a deployment now needs `ASK_RATE_LIMIT_PER_HOUR` raised on the Preview environment.

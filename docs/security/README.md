@@ -31,7 +31,7 @@ Likelihood (L) and impact (I) are scored 1–5; Score = L×I.
 
 | ID | Risk | Framework mapping | L | I | Score (before) | Control implemented | Status | Score (after) |
 |---|---|---|---|---|---|---|---|---|
-| R-01 | Denial of wallet: scripted floods of `/api/ask` run up LLM spend | OWASP LLM10 Unbounded Consumption | 4 | 4 | 16 | **Vercel Firewall rule: 10 requests/60 s per IP (live 2026-11-29, verified `x-vercel-mitigated: deny`)**; in-code limiter as defense in depth; spend cap pending | Mitigated | 4 |
+| R-01 | Denial of wallet: scripted floods of `/api/ask` run up LLM spend | OWASP LLM10 Unbounded Consumption | 4 | 4 | 16 | **Upstash sliding window 10/hour/IP (ADR-012)**; Vercel Firewall 10/min/IP backstop (verified `x-vercel-mitigated: deny`); spend cap pending | Mitigated | 4 |
 | R-02 | Input limit was client-side only; oversized input raises cost and injection room | OWASP LLM10; API4 | 4 | 3 | 12 | Server-side checks: 300-char question limit and 2 KB body limit | Fixed | 2 |
 | R-03 | Prompt injection leads to unsafe medical advice or off-brand output | OWASP LLM01; SAIF "input/output controls" | 4 | 4 | 16 | User input placed in delimited `<user_question>` tags, priority guardrails, emergency escalation rule, refusal to reveal the system prompt | Mitigated (needs eval, M2) | 8 |
 | R-04 | Malformed input crashed the route (**verified live: HTTP 500**) | OWASP API8 | 5 | 2 | 10 | Type and JSON validation return a 400 with a safe message | Fixed | 1 |

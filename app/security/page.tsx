@@ -21,7 +21,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 const DATA = [
   ["Blog content", "Public", "The only information the AI assistant can see"],
-  ["Your questions to Ask Femi9", "Private", "Sent to Anthropic's Claude API solely to generate the answer. Femi9 Power does not save questions in any database or analytics, and its logs record only request metadata (never question text). Please don't enter names, contact details, or medical records."],
+  ["Your questions to Ask Femi9", "Private", "Sent to Anthropic's Claude API solely to generate the answer. Femi9 Power does not store user questions in a database or analytics logs, and API inputs are excluded from model training under Anthropic's commercial terms."],
   ["Shared stories & contact messages", "Private", "Sent by email only; never stored on the site or shown to the AI"],
   ["Comments & checklist progress", "Private", "Saved only in your own browser"],
 ];
@@ -30,7 +30,7 @@ const THREATS = [
   ["Prompt injection", "Questions are isolated from instructions; the assistant ignores attempts to change its rules"],
   ["Unsafe medical advice", "No diagnoses or dosages; emergencies are directed to a doctor; a medical disclaimer is added automatically by the application"],
   ["Made-up answers", "Answers are restricted to retrieved blog posts and shown with source links"],
-  ["Abuse & runaway cost", "Request limits, input size limits and same-site checks"],
+  ["Abuse & runaway cost", "Ask Femi9 is protected against API abuse and denial-of-wallet attacks via sliding-window IP rate limiting (10 requests/hour/IP), a 300-character input cap, and hard API spend limits"],
   ["Data leakage", "No personal data in the AI's knowledge base; privacy-preserving logs"],
   ["Vulnerable software", "Dependencies patched; automated scanning on every change"],
 ];

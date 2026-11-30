@@ -58,7 +58,12 @@ export default function AskFemi9() {
       });
 
       if (!res.ok) {
-        const msg = res.status === 429 || res.status === 400 ? await res.text() : "";
+        let msg = "";
+        if (res.status === 429) {
+          msg = await res.json().then((d: { error?: unknown }) => (typeof d?.error === "string" ? d.error : "")).catch(() => "");
+        } else if (res.status === 400) {
+          msg = await res.text();
+        }
         throw Object.assign(new Error(msg), { userFacing: Boolean(msg) });
       }
 
@@ -141,7 +146,7 @@ export default function AskFemi9() {
           <p className="text-white/40 text-xs mt-1 mb-4">
             AI-generated answers, sourced only from this blog. Educational only: not medical advice, diagnosis, or emergency care. In an emergency, call 911.
             <br />
-            Please don&apos;t enter names, contact details, or personal medical records. Your question is sent to Anthropic&apos;s Claude API only to write the answer; Femi9 Power doesn&apos;t save it, and it isn&apos;t used to train AI models.{" "}
+            Please do not enter personal names, contact details, or sensitive medical records. Your question is sent to Anthropic&apos;s Claude API only to write the answer; Femi9 Power doesn&apos;t save it, and it isn&apos;t used to train AI models.{" "}
             <a href="/security" className="underline underline-offset-2 hover:text-white/70">How this AI works</a>
           </p>
         </div>
