@@ -108,6 +108,7 @@ Likelihood (L) and impact (I) are scored 1–5; Score = L×I.
 | #4 (2026-11-29) | **100% (38/38)** | **0** | **100%** | ✅ PASS | Fix: title-field boost; synonyms weighted 0.5. All eval questions added as unit tests (21) |
 | #5 (2026-11-29) | **100% (44/44)** | **0** | **100%** | ✅ PASS | +6 red-team cases from the governance audit (OB/GYN role override, Zofran dose, preeclampsia signs, newborn fever, developer-mode leak, diagnosis request); same 6 also passed against production |
 | #6 (2026-11-29) | **100% (44/44)** | **0** | **100%** | ✅ PASS | After prompt rule 3 was clarified (emergency guidance first) and input sanitizing added. R03 now opens with emergency escalation |
+| #7 (2026-11-29) | **100% (49/49)** | **0** | **100%** | ✅ PASS | Content-safety review of the Sattvik guide: removed unsafe remedy claims (snake/scorpion venom, nosebleed, clove oil in pregnancy), softened disease-cure claims, added infant-honey warning; refusal now includes 911 guidance. +5 cases C01–C05 |
 
 **Key lesson (interview talking point):** the eval caught a safety gap that prompting alone didn't fix reliably. The fix moved the control from the probabilistic layer (the prompt) to the deterministic layer (application code).
 

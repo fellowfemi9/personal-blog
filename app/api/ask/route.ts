@@ -10,7 +10,7 @@ const MAX_QUESTION_CHARS = 300; // matches the UI limit; enforced server-side (R
 const MAX_BODY_BYTES = 2_000;
 
 const OUT_OF_SCOPE =
-  "I don't have information on that in the Femi9 Power blog yet — but keep an eye out, new guides are always coming!";
+  "I don't have information on that in the Femi9 Power blog yet — but keep an eye out, new guides are always coming! If this is a medical emergency, call 911 or your doctor right away.";
 
 // Deterministic medical disclaimer (R-11): appended in code, not left to the model,
 // for any answer grounded in the health-related posts.

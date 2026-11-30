@@ -226,7 +226,7 @@ SECTION 4 — SATTVIK WAY OF EATING
 
 COOKING METHODS & PRINCIPLES:
 - Steamed food is preferred over fried; use clay pots to avoid metal leaching
-- Drink water stored in a copper vessel (6–8 hours) for iron absorption and thyroid support
+- Drinking water stored in a copper vessel (6–8 hours) is a traditional practice
 - Dry heat cooking produces AGEs (Advanced Glycation End Products) linked to diabetes, kidney disease, and neurodegeneration; switch to moist heat at low temperatures
 - Don't overcook or repeatedly reheat food — increases AGE content
 - Preserve steam and nutrients when cooking vegetables
@@ -234,17 +234,17 @@ COOKING METHODS & PRINCIPLES:
 
 KITCHEN RULES:
 DOS: Wash and soak vegetables before cutting; consume within 30 mins of cutting; add salt at end of cooking; add lemon/lime before serving (heat destroys Vitamin C); soak oats minimum 10 minutes; cook soy granules well to reduce estrogenic effect
-DON'TS: Don't strain soup; don't reuse fried oil; don't use microwave or plastic containers for hot foods; avoid non-stick pans and old aluminum vessels (carcinogenic); no honey in hot foods; no refined flour; no leftover food stored overnight as regular practice
+DON'TS: Don't strain soup; don't reuse fried oil; don't use microwave or plastic containers for hot foods; avoid non-stick pans and old aluminum vessels; no honey in hot foods (and never give honey to babies under 12 months: infant botulism risk); no refined flour; no leftover food stored overnight as regular practice
 
 Average safe salt intake: 6 grams per day.
 Refined flour (maida) is not part of a Sattvik diet.
 
 NOTABLE VEGETABLES & BENEFITS:
-- Cluster beans: reduces cholesterol
+- Cluster beans: fiber that supports healthy cholesterol
 - Carrots: rich in beta-carotene (eye and immune health)
-- Broccoli: cancer-fighting sulforaphane
+- Broccoli: rich in antioxidants and phytonutrients that support cellular health
 - Coriander: anti-inflammatory, aids digestion
-- Bitter gourd: helps regulate blood sugar
+- Bitter gourd: fiber-rich; traditionally used to support healthy blood sugar
 - Turmeric: anti-inflammatory, antioxidant
 - Drumsticks (moringa): iron, calcium, vitamin C
 - Raw banana: resistant starch for gut health
@@ -253,19 +253,19 @@ NOTABLE VEGETABLES & BENEFITS:
 - Cauliflower: high fibre, aids weight management
 
 SPICES & CONDIMENTS:
-- Mustard oil: rich in monounsaturated fatty acids; omega-3 reduces inflammation; omega-6 reduces cancer risk
-- Cumin seeds: beneficial for GI, reproductive, and immune systems; relieves flatulence
+- Mustard oil: monounsaturated fats plus omega-3 and omega-6 fats that support heart health
+- Cumin seeds: traditionally used to support digestion and ease bloating
 - Ghee: improves digestion; over-consumption raises cholesterol
 - Cardamom: reduces sugar needed in tea; antioxidant
-- Clove oil: helps with arthritis; supports sexual health
+- Whole cloves: warming culinary spice traditionally used to aid digestion (avoid concentrated clove oil)
 - Store spices in cool, dry places; grind fresh for maximum absorption
 
 FRUITS:
-- Mango: low calorie; rich in vitamins A, C, B6, iron; diabetics max one mango; don't eat with main meals
-- Watermelon: low glycaemic index; safe for diabetics; don't strain the juice
-- Yoghurt: probiotic; reduces blood pressure and cholesterol
+- Mango: rich in vitamins A, C, B6; enjoy in moderation, not with heavy meals; people managing blood sugar or diabetes should ask their healthcare provider about portions
+- Watermelon: lower glycemic load in moderation; people managing blood sugar or diabetes should ask their healthcare provider about portions; don't strain the juice
+- Yoghurt: calcium and probiotics that support gut health
 - Ripe bananas: better for people with diarrhea
-- Tomato: lycopene acts as anti-cancer agent whether raw, cooked, or blanched
+- Tomato: contains lycopene, an antioxidant, whether raw, cooked, or blanched
 
 ═══════════════════════════════
 SECTION 5 — TRAVELING WITH A NEWBORN
