@@ -79,3 +79,9 @@ Each record covers the decision, the alternatives considered, and the residual r
 **Decision:** `@upstash/ratelimit` sliding window (10 per 1 h, prefix `femi9:ask`) checked first in the handler. Returns 429 JSON with `X-RateLimit-*` and `Retry-After` headers. If Redis isn't configured or is unreachable, it falls back to a per-instance in-memory window (fail-open to degraded limiting, never fail-closed).
 **Layers:** Upstash (10/hour/IP), then Vercel Firewall (10/min/IP backstop), then the Anthropic spend cap (hard ceiling).
 **Trade-off:** Adds a managed data store. It holds only hashed-window counters keyed by IP, with no question content. Running the eval against a deployment now needs `ASK_RATE_LIMIT_PER_HOUR` raised on the Preview environment.
+
+### ADR-013: Raise the hourly limit to 20 per IP
+**Date:** 2026-11-29 · **Status:** Accepted · **Risk:** R-01
+**Context:** Visitors on a shared network (offices, universities, carrier NAT) share one public IP, so a 10/hour budget could run out for a whole group arriving from a LinkedIn post. Production testing from the owner's own network showed exactly this.
+**Decision:** `ASK_RATE_LIMIT_PER_HOUR=20` in Production. The public `/security` page and the 429 message read the same value, so they can't drift.
+**Residual risk:** Per-IP spend is still small. The prepaid balance with auto-reload off remains the hard ceiling.
