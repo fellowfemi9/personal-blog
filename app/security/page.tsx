@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHeader from "@/app/components/PageHeader";
 import { AI_BOM, EVAL_SUMMARY, LAUNCH_GATES, LAST_REVIEWED } from "@/lib/securityProgram";
+import { LIMIT } from "@/lib/rateLimit";
 
 export const metadata: Metadata = {
   title: "Security & AI Transparency — Femi9 Power",
@@ -30,7 +31,7 @@ const THREATS = [
   ["Prompt injection", "Questions are isolated from instructions; the assistant ignores attempts to change its rules"],
   ["Unsafe medical advice", "No diagnoses or dosages; emergencies are directed to a doctor; a medical disclaimer is added automatically by the application"],
   ["Made-up answers", "Answers are restricted to retrieved blog posts and shown with source links"],
-  ["Abuse & runaway cost", "Ask Femi9 is protected against API abuse and denial-of-wallet attacks via sliding-window IP rate limiting (10 requests/hour/IP), a 300-character input cap, and hard API spend limits"],
+  ["Abuse & runaway cost", `Ask Femi9 is protected against API abuse and denial-of-wallet attacks via sliding-window IP rate limiting (${LIMIT} requests/hour/IP), a 300-character input cap, and hard API spend limits`],
   ["Data leakage", "No personal data in the AI's knowledge base; privacy-preserving logs"],
   ["Vulnerable software", "Dependencies patched; automated scanning on every change"],
 ];
