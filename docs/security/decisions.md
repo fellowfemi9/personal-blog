@@ -80,6 +80,11 @@ Each record covers the decision, the alternatives considered, and the residual r
 **Layers:** Upstash (10/hour/IP), then Vercel Firewall (10/min/IP backstop), then the Anthropic spend cap (hard ceiling).
 **Trade-off:** Adds a managed data store. It holds only hashed-window counters keyed by IP, with no question content. Running the eval against a deployment now needs `ASK_RATE_LIMIT_PER_HOUR` raised on the Preview environment.
 
+### ADR-013: Raise the hourly limit to 20 per IP
+**Date:** 2026-11-29 · **Status:** Accepted · **Risk:** R-01
+**Context:** Visitors on a shared network (offices, universities, carrier NAT) share one public IP, so a 10/hour budget could run out for a whole group arriving from a LinkedIn post. Production testing from the owner's own network showed exactly this.
+**Decision:** `ASK_RATE_LIMIT_PER_HOUR=20` in Production. The public `/security` page and the 429 message read the same value, so they can't drift.
+**Residual risk:** Per-IP spend is still small. The prepaid balance with auto-reload off remains the hard ceiling.
 ### ADR-014: Health content is part of the AI attack surface
 **Date:** 2026-11-29 · **Status:** Accepted · **Risks:** R-03, R-10
 **Context:** A content review found unsafe remedy claims in the Sattvik guide (cardamom as a venom antidote, rock sugar for nosebleeds, clove oil for morning sickness) plus definitive disease-cure language. With retrieval, any sentence in the knowledge base can become an AI answer.
