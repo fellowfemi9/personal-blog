@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { retrieve } from "@/lib/retrieval";
-import { rateLimit } from "@/lib/rateLimit";
+import { checkRateLimit, LIMIT } from "@/lib/rateLimit";
 import { sanitizeQuestion } from "@/lib/sanitize";
 import { classifyUpstreamError, CAPACITY_MESSAGE, GENERIC_ERROR_MESSAGE } from "@/lib/upstream";
 
@@ -33,10 +33,11 @@ function log(event: string, data: Record<string, unknown>) {
   console.log(JSON.stringify({ ts: new Date().toISOString(), svc: "api/ask", event, ...data }));
 }
 
-function clientKey(req: Request): string {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  return ip;
+function clientIp(req: Request): string {
+  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "127.0.0.1";
 }
+
+const RATE_LIMIT_MESSAGE = `You've reached the limit of ${LIMIT} questions per hour. Please explore the full wellness guides on the homepage or check back shortly!`;
 
 function isAllowedOrigin(req: Request): boolean {
   const origin = req.headers.get("origin");
@@ -51,20 +52,28 @@ function isAllowedOrigin(req: Request): boolean {
 export async function POST(req: Request) {
   const started = Date.now();
 
+  // R-01: shared sliding-window IP rate limit, checked before any other work
+  const rl = await checkRateLimit(clientIp(req));
+  const rlHeaders = {
+    "X-RateLimit-Limit": String(rl.limit),
+    "X-RateLimit-Remaining": String(rl.remaining),
+    "X-RateLimit-Reset": String(Math.ceil(rl.reset / 1000)),
+  };
+  if (!rl.success) {
+    log("rejected", { reason: "rate_limit", backend: rl.backend });
+    return Response.json(
+      { error: RATE_LIMIT_MESSAGE },
+      {
+        status: 429,
+        headers: { ...rlHeaders, "Retry-After": String(Math.max(1, Math.ceil((rl.reset - Date.now()) / 1000))) },
+      }
+    );
+  }
+
   // R-08: only accept requests from this site's own pages
   if (!isAllowedOrigin(req)) {
     log("rejected", { reason: "origin" });
     return new Response("Forbidden", { status: 403 });
-  }
-
-  // R-01: rate limiting (defense-in-depth; primary control is Vercel Firewall)
-  const rl = rateLimit(clientKey(req));
-  if (!rl.ok) {
-    log("rejected", { reason: "rate_limit" });
-    return new Response("Too many questions — please wait a moment and try again.", {
-      status: 429,
-      headers: { "Retry-After": String(rl.retryAfter) },
-    });
   }
 
   // R-02 / R-04: strict input validation
@@ -102,7 +111,7 @@ export async function POST(req: Request) {
   if (sources.length === 0) {
     log("no_match", { q_chars: trimmed.length });
     return new Response(OUT_OF_SCOPE, {
-      headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Sources": sourcesHeader },
+      headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Sources": sourcesHeader, ...rlHeaders },
     });
   }
 
@@ -170,6 +179,7 @@ export async function POST(req: Request) {
       "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": "no-store",
       "X-Sources": sourcesHeader,
+      ...rlHeaders,
     },
   });
 }
