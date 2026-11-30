@@ -70,8 +70,8 @@ const SATTVIK = {
   accentColor: "#34d399",
   iconBg: "rgba(52,211,153,0.15)",
   subsections: [
-    { label: "Nutrients & Power Foods", emoji: "🥗", href: "/posts/the-sattvik-way-of-eating?tab=nutrients" },
-    { label: "Lifestyle Tips & Rules", emoji: "✨", href: "/posts/the-sattvik-way-of-eating?tab=tips" },
+    { label: "Nutrient Guide", emoji: "🥗", href: "/posts/the-sattvik-way-of-eating?tab=nutrients" },
+    { label: "Tips & Checklist", emoji: "✅", href: "/posts/the-sattvik-way-of-eating?tab=tips" },
   ],
 };
 

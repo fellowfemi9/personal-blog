@@ -8,14 +8,14 @@ const STORAGE_KEY = "traveling-newborn-checks";
 
 const CAR_ITEMS = [
   { item: "Window Shades", detail: "Essential for blocking the sun during long stretches of highway driving." },
-  { item: "Backseat Mirror", detail: "Allows you to keep an eye on the baby without turning around." },
-  { item: "Portable Sound Machine", detail: "Helps maintain a consistent sleep environment despite road noise." },
+  { item: "Backseat Mirror", detail: "Lets you see baby without turning around. Choose a lightweight, shatter-resistant mirror that attaches to the vehicle headrest — never to the car seat." },
+  { item: "Portable Sound Machine", detail: "Helps mask road noise. Keep the volume low and the machine away from baby's head." },
   { item: "Emergency Kit", detail: "Small bottle of dish soap (for cleaning bottles/parts on the go), extra trash bags for dirty diapers, and a change of clothes for the adults." },
-  { item: "Battery-Operated Fan", detail: "Helpful if the car takes a moment to cool down in warmer climates." },
+  { item: "Battery-Operated Fan", detail: "Helpful if the car takes a moment to cool down in warmer climates. Mount it out of baby's reach." },
 ];
 
 const FLIGHT_ITEMS = [
-  { item: "Gate-Check Bags", detail: "Protective bags for your stroller and car seat to prevent grease and damage from the cargo hold." },
+  { item: "Gate-Check Bags", detail: "Protective bags for your stroller and car seat to prevent grease and damage from the cargo hold. Use them only while the seat is checked — remove before baby rides in it." },
   { item: "Changing Pad & Extra Wipes", detail: "Airplane bathrooms are cramped — a dedicated, cushioned pad is a lifesaver." },
   { item: "Feedings + 2", detail: "Pack enough formula or breast milk for the trip plus two extra feedings in case of tarmac delays." },
   { item: "Ziploc Bags", detail: "Multiple sizes for containing soiled clothing or leaking bottles." },
@@ -28,32 +28,26 @@ const BABY_ITEMS: { item: string; detail?: string }[] = [
   { item: "Breast milk bag with bottles & pump" },
   { item: "Hand sanitizer (alcohol-free)" },
   { item: "Diaper bag" },
-  { item: "Insect repellant (baby-safe, DEET-free)" },
+  { item: "Insect repellent", detail: "Ask your pediatrician before using any repellent — it isn't recommended for babies under 2 months. Use mosquito netting over the stroller or carrier instead." },
   { item: "Sun hat" },
   { item: "Rain cover" },
   { item: "Umbrella" },
   { item: "Change of clothes", detail: "Pack at least 2–3 extra outfits for blowouts and spills." },
-  { item: "Blanket" },
-  { item: "Towel" },
-  { item: "Cash" },
+  { item: "Blanket", detail: "For car or flight naps, lay it over the buckled harness (never under the straps) and keep it away from baby's face." },
+  { item: "Cash", detail: "Keep cash, coins, and other small items in your bag, out of baby's reach." },
   { item: "Baby travel ear protector", detail: "Helps reduce noise and cabin pressure discomfort on flights." },
-  { item: "Travel Bobby pillow" },
+  { item: "Travel Boppy pillow", detail: "For supervised feeding or tummy time only — never for sleep." },
   { item: "Suction toys for windows" },
-  { item: "Pacifier clips" },
-  { item: "Nursing cover" },
-  { item: "Car seat gate-check cover for travel" },
   { item: "Collapsible mug" },
   { item: "Travel laundry detergent" },
   { item: "Dish liquid" },
-  { item: "Blankets for flight" },
   { item: "Jacket" },
   { item: "Diaper rash cream" },
   { item: "Rubber sheet" },
   { item: "Moisturizer" },
   { item: "Wipes" },
-  { item: "Sanitizer" },
   { item: "Diapers" },
-  { item: "Medical kit", detail: "Tylenol · Thermometer · Band-Aid · Bulb syringe · Nail cutter · Vitamin drops" },
+  { item: "Medical kit", detail: "Thermometer · Band-Aid · Bulb syringe · Nail cutter · Vitamin drops · Infant Tylenol or saline spray only if your pediatrician has said it's okay — ask before giving any medicine; dosing depends on age and weight" },
   { item: "Bottle brush" },
   { item: "Bottles" },
   { item: "Body wash" },
@@ -64,7 +58,7 @@ const BABY_ITEMS: { item: string; detail?: string }[] = [
   { item: "Onesie / bodysuit" },
   { item: "Baby carrier" },
   { item: "Formula" },
-  { item: "Ice pack for bottle" },
+  { item: "Ice pack for bottle", detail: "Allowed through TSA when cooling breast milk or formula; may be screened." },
 ];
 
 const WARNINGS = [
@@ -79,8 +73,9 @@ const WARNINGS = [
     bg: "bg-rose-50", border: "border-rose-200", heading: "text-rose-700", icon_bg: "bg-rose-100 text-rose-600",
     points: [
       { label: "Rear-Facing Only", text: "Infants must be in a rear-facing car seat. Ensure the seat is installed at the correct angle — most have a built-in level indicator." },
-      { label: "The Two-Hour Rule", text: "Pediatricians recommend newborns do not stay in a car seat for more than two hours at a time to prevent breathing issues and strain on their developing spines. Plan for frequent breaks." },
+      { label: "The Two-Hour Rule", text: "A common guideline is to keep newborns in a car seat for no more than about two hours at a time, because the semi-upright position can affect a young baby's breathing. Plan frequent breaks, and ask your pediatrician what's right for your baby — especially if they were born early." },
       { label: "Chest Clip Position", text: "Always ensure the chest clip is at armpit level — never over the stomach or neck." },
+      { label: "No Aftermarket Add-Ons", text: "Never attach anything to the car seat or its harness that didn't come with it — inserts, strap covers, mirrors, or covers that go between baby and the straps. These aren't crash-tested with your seat and can change how it protects baby." },
     ],
   },
   {
@@ -93,8 +88,8 @@ const WARNINGS = [
     ),
     bg: "bg-violet-50", border: "border-violet-200", heading: "text-violet-700", icon_bg: "bg-violet-100 text-violet-600",
     points: [
-      { label: "3-1-1 Liquid Exception", text: "Breast milk, formula, and infant juice are allowed in quantities larger than 3.4 oz. Declare them at the security checkpoint — they may be subject to additional screening." },
-      { label: "Stroller Gate Check", text: "Most airlines allow you to check one stroller and one car seat at the gate for free — they do not count toward your luggage allowance." },
+      { label: "3-1-1 Liquid Exception", text: "Breast milk, formula, infant juice, and the ice packs or gel packs that keep them cool are allowed in quantities larger than 3.4 oz. Tell the officer at the start of screening — TSA may open, X-ray, or test them, so pack them in a clear, easy-to-reach pouch." },
+      { label: "Stroller Gate Check", text: "Most airlines let you check one stroller and one car seat at the gate for free, outside your luggage allowance — but rules vary, so confirm with your airline before you fly." },
       { label: "Birth Certificate", text: "While most domestic airlines don't require ID for children under 2, some lap-child registrations require proof of age. Keep a digital photo or physical copy handy." },
     ],
   },
@@ -123,7 +118,7 @@ const WARNINGS = [
     ),
     bg: "bg-amber-50", border: "border-amber-200", heading: "text-amber-700", icon_bg: "bg-amber-100 text-amber-600",
     points: [
-      { label: "Lap Infant vs. Ticketed Seat", text: "Infants under 2 can fly free as a lap child, but the FAA recommends purchasing a separate seat and using a Car Restraint System (CRS/car seat) for the highest level of safety." },
+      { label: "Lap Infant vs. Ticketed Seat", text: "Infants under 2 can fly free as a lap child, but the FAA recommends purchasing a separate seat and using an FAA-approved Child Restraint System (CRS) — a car seat labeled for aircraft use — for the highest level of safety. Lap-infant rules vary by airline, so confirm before booking." },
       { label: "Aisle vs. Window", text: "The window seat offers privacy for feeding and a wall to lean against. The aisle lets you walk a fussy baby or reach the bathroom faster — choose based on your baby's temperament." },
     ],
   },
@@ -151,9 +146,9 @@ export default function TravelingWithNewbornPage() {
     });
   }
 
-  const carDone = CAR_ITEMS.filter((_, i) => checked[`car-${i}`]).length;
-  const flightDone = FLIGHT_ITEMS.filter((_, i) => checked[`flight-${i}`]).length;
-  const babyDone = BABY_ITEMS.filter((_, i) => checked[`baby-${i}`]).length;
+  const carDone = CAR_ITEMS.filter((x) => checked[`car-${x.item}`]).length;
+  const flightDone = FLIGHT_ITEMS.filter((x) => checked[`flight-${x.item}`]).length;
+  const babyDone = BABY_ITEMS.filter((x) => checked[`baby-${x.item}`]).length;
   const totalItems = CAR_ITEMS.length + FLIGHT_ITEMS.length + BABY_ITEMS.length;
   const totalDone = carDone + flightDone + babyDone;
   const overallPct = Math.round((totalDone / totalItems) * 100);
@@ -263,8 +258,8 @@ export default function TravelingWithNewbornPage() {
                   <div className="bg-sky-500 rounded-full h-1.5 transition-all duration-300" style={{ width: `${Math.round((carDone / CAR_ITEMS.length) * 100)}%` }} />
                 </div>
                 <ul className="divide-y divide-gray-50">
-                  {CAR_ITEMS.map((item, i) => {
-                    const key = `car-${i}`;
+                  {CAR_ITEMS.map((item) => {
+                    const key = `car-${item.item}`;
                     const done = !!checked[key];
                     return (
                       <li key={key}>
@@ -304,8 +299,8 @@ export default function TravelingWithNewbornPage() {
                   <div className="bg-violet-500 rounded-full h-1.5 transition-all duration-300" style={{ width: `${Math.round((flightDone / FLIGHT_ITEMS.length) * 100)}%` }} />
                 </div>
                 <ul className="divide-y divide-gray-50">
-                  {FLIGHT_ITEMS.map((item, i) => {
-                    const key = `flight-${i}`;
+                  {FLIGHT_ITEMS.map((item) => {
+                    const key = `flight-${item.item}`;
                     const done = !!checked[key];
                     return (
                       <li key={key}>
@@ -331,7 +326,7 @@ export default function TravelingWithNewbornPage() {
               <div>
                 <p className="text-rose-200 text-xs font-bold tracking-widest uppercase mb-1">Essential Checklist</p>
                 <h3 className="text-white text-lg font-black" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
-                  Things to Carry for Baby
+                  Things to Carry for Baby — Every Trip
                 </h3>
               </div>
               <div className="bg-white/15 rounded-xl p-3">
@@ -351,8 +346,8 @@ export default function TravelingWithNewbornPage() {
               </div>
 
               <ul className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 divide-gray-50">
-                {BABY_ITEMS.map((item, i) => {
-                  const key = `baby-${i}`;
+                {BABY_ITEMS.map((item) => {
+                  const key = `baby-${item.item}`;
                   const done = !!checked[key];
                   return (
                     <li key={key} className="border-b border-gray-50 last:border-b-0 md:odd:border-r md:border-b md:[&:nth-last-child(-n+2)]:border-b-0">
