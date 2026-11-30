@@ -138,14 +138,14 @@ const CHECKLIST_SECTIONS = [
 ];
 
 const INGREDIENTS = [
-  { name: "Moringa Leaves", tamil: "Murungai Keerai", property: "Nutrient Dense", propertyColor: "bg-emerald-500", benefit: "High iron and calcium content to combat postpartum anemia and bone density loss.", useCase: "Moringa Poriyal: Sautéed with fresh coconut and moong dal." },
-  { name: "Garlic", tamil: "Poondu", property: "Galactagogue & Antibacterial", propertyColor: "bg-violet-500", benefit: "Contains sulfur compounds that stimulate prolactin and protect the immune system.", useCase: "Poondu Rasam: A medicinal soup consumed daily during the Stationary Period." },
-  { name: "Fenugreek Seeds", tamil: "Vendhayam", property: "Hormonal Regulator", propertyColor: "bg-pink-500", benefit: "Mimics estrogen to trigger milk duct growth and helps regulate blood sugar.", useCase: "Vendhaya Kali: A cooling, dense halwa made with palm jaggery and sesame oil." },
-  { name: "Black Pepper", tamil: "Milagu", property: "Bio-Availability Booster", propertyColor: "bg-amber-600", benefit: "Piperine enhances the absorption of other nutrients and clears respiratory pathways.", useCase: "Milagu Jeera Sadam: A simple recovery meal for digestion." },
-  { name: "Fennel Seeds", tamil: "Sombu", property: "Antispasmodic", propertyColor: "bg-teal-500", benefit: "Reduces infant colic and adult gas by relaxing digestive muscles.", useCase: "Sombu Water: Infused water sipped throughout the day to support hydration." },
-  { name: "Sesame Seeds", tamil: "Ellu", property: "Structural Support", propertyColor: "bg-orange-500", benefit: "Loaded with zinc and healthy fats to support skin elasticity and hormonal balance.", useCase: "Ellu Urundai: A quick-energy Power Ball made with jaggery." },
-  { name: "Cumin Seeds", tamil: "Seeragam", property: "Digestive Catalyst", propertyColor: "bg-lime-600", benefit: "Stimulates enzymes that break down proteins, reducing postpartum bloating.", useCase: "Jeera Water: Boiled and cooled water used as a primary hydration source." },
-  { name: "Turmeric", tamil: "Manjal", property: "Anti-Inflammatory", propertyColor: "bg-yellow-500", benefit: "Curcumin reduces uterine inflammation and supports functional recovery.", useCase: "Manjal Paal: Warm milk with turmeric and black pepper before bed." },
+  { name: "Moringa Leaves", property: "Nutrient Dense", propertyColor: "bg-emerald-500", benefit: "High iron and calcium content to combat postpartum anemia and bone density loss.", useCase: "Moringa stir-fry: Sautéed with fresh coconut and moong dal." },
+  { name: "Garlic", property: "Galactagogue & Antibacterial", propertyColor: "bg-violet-500", benefit: "Contains sulfur compounds that stimulate prolactin and protect the immune system.", useCase: "Garlic pepper soup: A light, tangy soup consumed daily during the Stationary Period." },
+  { name: "Fenugreek Seeds", property: "Hormonal Regulator", propertyColor: "bg-pink-500", benefit: "Mimics estrogen to trigger milk duct growth and helps regulate blood sugar.", useCase: "Fenugreek halwa: A cooling, dense sweet made with palm jaggery and sesame oil." },
+  { name: "Black Pepper", property: "Bio-Availability Booster", propertyColor: "bg-amber-600", benefit: "Piperine enhances the absorption of other nutrients and clears respiratory pathways.", useCase: "Pepper-cumin rice: A simple recovery meal for digestion." },
+  { name: "Fennel Seeds", property: "Antispasmodic", propertyColor: "bg-teal-500", benefit: "Reduces infant colic and adult gas by relaxing digestive muscles.", useCase: "Fennel water: Infused water sipped throughout the day to support hydration." },
+  { name: "Sesame Seeds", property: "Structural Support", propertyColor: "bg-orange-500", benefit: "Loaded with zinc and healthy fats to support skin elasticity and hormonal balance.", useCase: "Sesame energy balls: Quick-energy Power Balls made with jaggery." },
+  { name: "Cumin Seeds", property: "Digestive Catalyst", propertyColor: "bg-lime-600", benefit: "Stimulates enzymes that break down proteins, reducing postpartum bloating.", useCase: "Cumin water: Boiled and cooled water used as a primary hydration source." },
+  { name: "Turmeric", property: "Anti-Inflammatory", propertyColor: "bg-yellow-500", benefit: "Curcumin reduces uterine inflammation and supports functional recovery.", useCase: "Turmeric milk: Warm milk with turmeric and black pepper before bed." },
 ];
 
 const POWER_CLUSTERS = [
@@ -353,7 +353,6 @@ export default function AfterBaby() {
                     <div className="flex items-start justify-between gap-3 mb-3">
                       <div>
                         <h3 className="font-black text-gray-900 text-base leading-tight">{ing.name}</h3>
-                        <p className="text-xs text-amber-600 font-semibold mt-0.5">{ing.tamil}</p>
                       </div>
                       <span className={`text-white text-xs font-bold px-2.5 py-1 rounded-full flex-shrink-0 ${ing.propertyColor}`}>
                         {ing.property}
