@@ -139,7 +139,9 @@ export default function AskFemi9() {
             Got a question? Ask away.
           </p>
           <p className="text-white/40 text-xs mt-1 mb-4">
-            AI-generated answers, sourced only from this blog. Not medical advice — medical topics include a reminder to consult your provider.{" "}
+            AI-generated answers, sourced only from this blog. Educational only: not medical advice, diagnosis, or emergency care. In an emergency, call 911.
+            <br />
+            Your question is sent to Anthropic&apos;s Claude API to write the answer. Femi9 Power doesn&apos;t store it, and Anthropic doesn&apos;t use API data to train its models by default.{" "}
             <a href="/security" className="underline underline-offset-2 hover:text-white/70">How this AI works</a>
           </p>
         </div>

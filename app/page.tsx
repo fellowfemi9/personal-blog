@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DisclaimerBanner } from "@/app/components/HealthDisclaimer";
 import { getAllPostsMeta } from "@/lib/posts";
 import NavDrawer from "@/app/components/NavDrawer";
 import CommentsSection from "@/app/components/CommentsSection";
@@ -125,6 +126,8 @@ export default async function Home() {
           <div className="w-32 hidden sm:block" />
         </div>
       </header>
+
+      <DisclaimerBanner />
 
       {/* ── HERO ── */}
       <div

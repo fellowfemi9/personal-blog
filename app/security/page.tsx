@@ -57,6 +57,11 @@ export default function SecurityPage() {
             It is not a medical professional — always consult your healthcare provider.
           </p>
           <p>{AI_BOM.autonomousActions}. It has no access to tools, accounts, or the internet.</p>
+          <p>
+            <strong className="text-white">Where your question goes:</strong> it is sent to Anthropic&apos;s API to
+            generate the answer. Femi9 Power does not store or log question text. Under Anthropic&apos;s commercial
+            terms, API inputs and outputs are not used to train its models by default.
+          </p>
         </Section>
 
         <Section title="Your data">
