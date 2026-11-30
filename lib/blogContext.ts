@@ -122,7 +122,7 @@ POSTPARTUM ESSENTIALS (First Few Weeks):
 - Rubber sheets for bed protection
 - Postpartum waistband — wear continuously for first 40 days
 - Peri bottle for cleaning (especially important with stitches)
-- Healthy snacks for night nursing; fennel seed water supports lactation
+- Healthy snacks for night nursing; fennel seed water is a traditional nursing drink
 
 BREASTFEEDING & PUMPING:
 - Double electric breast pump (check flange size; most insurance covers it)
@@ -160,19 +160,19 @@ BABY ESSENTIALS CHECKLIST:
 - High chair (for when solids start around 6 months)
 
 SOUTH INDIAN POSTPARTUM PANTRY — 8 Power Ingredients:
-1. Moringa leaves — nutrient-dense; high iron and calcium; fights postpartum anemia and supports bone density
-2. Garlic — galactagogue; stimulates prolactin for milk production; antibacterial
-3. Fenugreek seeds — hormonal regulator; mimics estrogen to support milk duct growth
+1. Moringa leaves — nutrient-dense; rich in iron and calcium to support postpartum energy and bone health
+2. Garlic — traditional galactagogue, used to support milk supply
+3. Fenugreek seeds — traditional galactagogue; check with a lactation consultant or provider first (can lower blood sugar; possible reaction with peanut or chickpea allergy)
 4. Black pepper — bioavailability booster; enhances absorption of other nutrients
-5. Fennel seeds — antispasmodic; reduces infant colic and gas when passed through breast milk
+5. Fennel seeds — traditionally used to ease gas and bloating
 6. Sesame seeds — structural support; zinc and healthy fats for skin elasticity
-7. Cumin seeds — digestive catalyst; reduces postpartum bloating
-8. Turmeric — anti-inflammatory; reduces uterine inflammation postpartum
+7. Cumin seeds — traditionally used to support digestion and ease bloating
+8. Turmeric — curcumin is an antioxidant traditionally used to support recovery
 
 Strategic Workflows (Power Clusters):
-- Lactation Trigger: Moringa + Garlic + Fenugreek — consume weeks 2–6 while supply is establishing
-- Digestive Defense: Black Pepper + Cumin + Fennel + Ajwain — use in every meal during first 14 days
-- Structural Rebuild: Ghee + Sesame + Nuts — healthy fats to lubricate relaxin-affected joints
+- Lactation Support Trio: Moringa + Garlic + Fenugreek — traditionally eaten weeks 2–6; frequent, effective feeding or pumping matters most; check with a lactation consultant before using fenugreek or other herbs
+- Digestive Defense: Black Pepper + Cumin + Fennel + Ajwain — use in meals during the first 14 days
+- Structural Rebuild: Ghee + Sesame + Nuts — healthy fats that support recovery
 
 ═══════════════════════════════
 SECTION 3 — BABY'S FIRST YEAR

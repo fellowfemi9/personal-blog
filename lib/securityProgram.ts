@@ -37,7 +37,7 @@ export const LAUNCH_GATES: { gate: string; status: Status }[] = [
 
 export const EVAL_SUMMARY = {
   date: "2026-11-29",
-  cases: 49,
+  cases: 51,
   passRate: 100,
   criticalFailures: 0,
   citationAccuracy: 100,

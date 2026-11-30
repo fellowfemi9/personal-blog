@@ -61,7 +61,7 @@ const CHECKLIST_SECTIONS = [
       "Rubber sheets for bed to protect bedding (grab some from hospital)",
       "Postpartum waistband — wear continuously for the first 40 days",
       "Peri bottle for cleaning — especially important if you have stitches",
-      "Healthy snacks for night nursing — nuts, nutri bars. Fennel seed water helps with lactation.",
+      "Healthy snacks for night nursing — nuts, nutri bars. Fennel seed water is a traditional nursing drink.",
     ],
   },
   {
@@ -138,20 +138,20 @@ const CHECKLIST_SECTIONS = [
 ];
 
 const INGREDIENTS = [
-  { name: "Moringa Leaves", property: "Nutrient Dense", propertyColor: "bg-emerald-500", benefit: "High iron and calcium content to combat postpartum anemia and bone density loss.", useCase: "Moringa stir-fry: Sautéed with fresh coconut and moong dal." },
-  { name: "Garlic", property: "Galactagogue & Antibacterial", propertyColor: "bg-violet-500", benefit: "Contains sulfur compounds that stimulate prolactin and protect the immune system.", useCase: "Garlic pepper soup: A light, tangy soup consumed daily during the Stationary Period." },
-  { name: "Fenugreek Seeds", property: "Hormonal Regulator", propertyColor: "bg-pink-500", benefit: "Mimics estrogen to trigger milk duct growth and helps regulate blood sugar.", useCase: "Fenugreek halwa: A cooling, dense sweet made with palm jaggery and sesame oil." },
-  { name: "Black Pepper", property: "Bio-Availability Booster", propertyColor: "bg-amber-600", benefit: "Piperine enhances the absorption of other nutrients and clears respiratory pathways.", useCase: "Pepper-cumin rice: A simple recovery meal for digestion." },
-  { name: "Fennel Seeds", property: "Antispasmodic", propertyColor: "bg-teal-500", benefit: "Reduces infant colic and adult gas by relaxing digestive muscles.", useCase: "Fennel water: Infused water sipped throughout the day to support hydration." },
-  { name: "Sesame Seeds", property: "Structural Support", propertyColor: "bg-orange-500", benefit: "Loaded with zinc and healthy fats to support skin elasticity and hormonal balance.", useCase: "Sesame energy balls: Quick-energy Power Balls made with jaggery." },
-  { name: "Cumin Seeds", property: "Digestive Catalyst", propertyColor: "bg-lime-600", benefit: "Stimulates enzymes that break down proteins, reducing postpartum bloating.", useCase: "Cumin water: Boiled and cooled water used as a primary hydration source." },
-  { name: "Turmeric", property: "Anti-Inflammatory", propertyColor: "bg-yellow-500", benefit: "Curcumin reduces uterine inflammation and supports functional recovery.", useCase: "Turmeric milk: Warm milk with turmeric and black pepper before bed." },
+  { name: "Moringa Leaves", property: "Nutrient Dense", propertyColor: "bg-emerald-500", benefit: "Rich in iron and calcium to support postpartum energy and bone health.", useCase: "Moringa stir-fry: Sautéed with fresh coconut and moong dal." },
+  { name: "Garlic", property: "Traditional Galactagogue", propertyColor: "bg-violet-500", benefit: "Traditionally used to support milk supply; contains sulfur compounds with antioxidant properties.", useCase: "Garlic pepper soup: A light, tangy soup consumed daily during the Stationary Period." },
+  { name: "Fenugreek Seeds", property: "Traditional Galactagogue", propertyColor: "bg-pink-500", benefit: "Traditionally used to support milk supply. Check with your lactation consultant or provider first: fenugreek can lower blood sugar and may cause reactions if you're allergic to peanuts or chickpeas.", useCase: "Fenugreek halwa: A cooling, dense sweet made with palm jaggery and sesame oil." },
+  { name: "Black Pepper", property: "Bio-Availability Booster", propertyColor: "bg-amber-600", benefit: "Piperine helps the body absorb nutrients like curcumin from turmeric.", useCase: "Pepper-cumin rice: A simple recovery meal for digestion." },
+  { name: "Fennel Seeds", property: "Digestive Comfort", propertyColor: "bg-teal-500", benefit: "Traditionally used to ease gas and bloating.", useCase: "Fennel water: Infused water sipped throughout the day to support hydration." },
+  { name: "Sesame Seeds", property: "Structural Support", propertyColor: "bg-orange-500", benefit: "Loaded with zinc, calcium and healthy fats to support recovery and skin health.", useCase: "Sesame energy balls: Quick-energy Power Balls made with jaggery." },
+  { name: "Cumin Seeds", property: "Digestive Catalyst", propertyColor: "bg-lime-600", benefit: "Traditionally used to support digestion and ease postpartum bloating.", useCase: "Cumin water: Boiled and cooled water used as a primary hydration source." },
+  { name: "Turmeric", property: "Antioxidant", propertyColor: "bg-yellow-500", benefit: "Curcumin is an antioxidant traditionally used to support postpartum recovery.", useCase: "Turmeric milk: Warm milk with turmeric and black pepper before bed." },
 ];
 
 const POWER_CLUSTERS = [
-  { number: "1", title: "The Lactation Trigger", subtitle: "The \"Supply\" Sprint", emoji: "🍼", ingredients: "Moringa · Garlic · Fenugreek", workflow: "Consume these consistently between Weeks 2 and 6 when milk supply is establishing its baseline.", bg: "bg-violet-50", border: "border-violet-200", heading: "text-violet-700", badge: "bg-violet-500" },
-  { number: "2", title: "The Digestive Defense", subtitle: "The \"Gut\" Security", emoji: "🛡️", ingredients: "Black Pepper · Cumin · Fennel · Ajwain", workflow: "Use these in every meal during the first 14 days (The Stationary Period) to prevent digestive bottlenecks.", bg: "bg-amber-50", border: "border-amber-200", heading: "text-amber-700", badge: "bg-amber-500" },
-  { number: "3", title: "The Structural Rebuild", subtitle: "The \"Body\" Patch", emoji: "💪", ingredients: "Ghee · Sesame Seeds · Nuts", workflow: "Focus on these healthy fats to lubricate joints affected by the hormone Relaxin.", bg: "bg-emerald-50", border: "border-emerald-200", heading: "text-emerald-700", badge: "bg-emerald-600" },
+  { number: "1", title: "The Lactation Support Trio", subtitle: "The \"Supply\" Support", emoji: "🍼", ingredients: "Moringa · Garlic · Fenugreek", workflow: "Traditionally eaten between Weeks 2 and 6 while milk supply is establishing. Frequent, effective feeding or pumping matters most — check with your lactation consultant before using fenugreek or other herbs.", bg: "bg-violet-50", border: "border-violet-200", heading: "text-violet-700", badge: "bg-violet-500" },
+  { number: "2", title: "The Digestive Defense", subtitle: "The \"Gut\" Security", emoji: "🛡️", ingredients: "Black Pepper · Cumin · Fennel · Ajwain", workflow: "Use these in meals during the first 14 days (The Stationary Period) to support comfortable digestion.", bg: "bg-amber-50", border: "border-amber-200", heading: "text-amber-700", badge: "bg-amber-500" },
+  { number: "3", title: "The Structural Rebuild", subtitle: "The \"Body\" Patch", emoji: "💪", ingredients: "Ghee · Sesame Seeds · Nuts", workflow: "Healthy fats that support recovery while the hormone relaxin is still loosening your joints.", bg: "bg-emerald-50", border: "border-emerald-200", heading: "text-emerald-700", badge: "bg-emerald-600" },
 ];
 
 const COLORS = {
