@@ -15,3 +15,21 @@ body {
 h1, h2, h3 {
   font-family: 'Playfair Display', Georgia, serif;
 }
+
+/* ── Learn & Play (/learn) ── */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 min-h-11 text-sm font-bold text-white bg-gradient-to-r from-violet-600 to-fuchsia-500 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 min-h-11 text-sm font-bold text-violet-700 border border-violet-200 bg-white hover:bg-violet-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600;
+  }
+}
+
+/* "Print my list": while body has .print-pack, only the packing list is printed. */
+@media print {
+  body.print-pack * { visibility: hidden; }
+  body.print-pack #pack-print,
+  body.print-pack #pack-print * { visibility: visible; }
+  body.print-pack #pack-print { position: absolute; inset: 0 auto auto 0; width: 100%; box-shadow: none; border: 0; }
+}

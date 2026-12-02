@@ -1,13 +1,15 @@
 // Single source of truth for the public /security page and the AI-BOM CI artifact.
 // Update this file (via reviewed PR) whenever controls, model, or eval results change.
 
-export const LAST_REVIEWED = "2026-11-29";
+export const LAST_REVIEWED = "2026-12-01";
 
 export const AI_BOM = {
   bomFormat: "Femi9-AI-BOM",
   version: 1,
   system: "Ask Femi9 — blog Q&A assistant",
-  model: { provider: "Anthropic", name: "claude-haiku-4-5-20251001", maxOutputTokens: 400 },
+  model: { provider: "Anthropic", name: "claude-haiku-4-5-20251001", maxOutputTokens: 350 },
+  // ADR-015: current deployment behavior, separate from the historical eval evidence below.
+  liveGeneration: "Off by default. Runs only when the server-side ASK_AI_ENABLED setting is exactly \"true\"",
   sdk: "@anthropic-ai/sdk",
   knowledgeBase: {
     source: "lib/blogContext.ts",
@@ -35,6 +37,7 @@ export const LAUNCH_GATES: { gate: string; status: Status }[] = [
   { gate: "Hard spend ceiling on the AI provider account", status: "met" },
 ];
 
+// Historical evidence from the last live-AI evaluation run. Not re-run for the Learn & Play release (ADR-015).
 export const EVAL_SUMMARY = {
   date: "2026-11-29",
   cases: 51,
