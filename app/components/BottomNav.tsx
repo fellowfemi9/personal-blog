@@ -93,7 +93,7 @@ export default function BottomNav() {
   return (
     <>
       {/* Spacer — only on mobile/tablet where the nav is shown */}
-      <div className="h-20 md:h-0" />
+      <div className="md:hidden" style={{ height: "calc(5rem + env(safe-area-inset-bottom))" }} />
 
       <nav
         className="fixed bottom-0 left-0 right-0 z-50 md:hidden"
@@ -102,6 +102,7 @@ export default function BottomNav() {
           backdropFilter: "blur(20px)",
           borderTop: "1px solid rgba(255,255,255,0.07)",
           boxShadow: "0 -4px 30px rgba(0,0,0,0.4)",
+          paddingBottom: "env(safe-area-inset-bottom)",
         }}
       >
         <div className="max-w-lg mx-auto flex items-stretch">

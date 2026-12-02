@@ -79,7 +79,7 @@ export default function QuotePopup() {
   return (
     <div
       aria-live="polite"
-      className="fixed bottom-6 right-6 z-[9999] max-w-xs w-[calc(100vw-3rem)] sm:w-80 pointer-events-none"
+      className="fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] md:bottom-6 right-6 z-[9999] max-w-xs w-[calc(100vw-3rem)] sm:w-80 pointer-events-none"
     >
       <div
         className="pointer-events-auto transition-all duration-350 ease-out"

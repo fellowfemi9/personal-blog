@@ -12,12 +12,19 @@ Three short activities, linked from the sidebar and the mobile bottom nav:
 
 The activities use **prepared content and ordinary application logic**, with no AI calls. Questions live in `lib/learn/questions.ts` (stable IDs, choices, answer, explanation, on-site source URL, `CONTENT_VERSION`). Progress is saved only in versioned browser storage ("Saved on this device"). Reset clears only that activity's key.
 
-## Live AI (Ask Femi9) is off by default
+## Other tools
 
-`/api/ask` generates answers only when the **server** env var `ASK_AI_ENABLED` is exactly `true`. Missing or any other value means the route returns a fixed message pointing to the guides and `/learn`, with no provider call, and needs no API key. The homepage shows a Learn & Play card instead of the chat. To enable live AI deliberately:
+- **Did You Know? (`/fruit-guide`):** static guide to fruit ripeness, storage, and pairing. No AI.
+- **Femi9 Yoga AI (`/yoga-ai`):** curated Sequence Library (static) plus an AI sequence generator.
+- **Femi9 Fit AI (`/fit-ai`):** nutrition estimates and AI recipes.
+- **Installable app (PWA):** manifest plus `public/sw.js`. Pages load network-first, so new deploys appear on the next launch; installed apps update and reload automatically. Bump `VERSION` in `sw.js` when you change its caching rules.
+
+## Live AI is off by default
+
+`/api/ask`, `/api/fit-ai`, and `/api/yoga-ai` generate answers only when the **server** env var `ASK_AI_ENABLED` is exactly `true`. Missing or any other value means the route returns a fixed message pointing to the guides and `/learn`, with no provider call, and needs no API key. The homepage shows a Learn & Play card instead of the chat. To enable live AI deliberately:
 
 1. Set `ASK_AI_ENABLED=true` and `ANTHROPIC_API_KEY` (plus the Upstash vars for shared rate limiting) in the Vercel project, then redeploy.
-2. Re-run the eval against a preview first: `EVAL_BASE_URL=<preview-url> npm run eval` (this uses paid API calls).
+2. Re-run the eval against a preview first: `EVAL_BASE_URL=<preview-url> npm run eval` (this uses paid API calls). Fit AI and Yoga AI have no eval cases yet (ADR-016).
 
 The existing validation, rate limits, guardrails, and 350-token output cap apply unchanged when enabled. See `docs/security/decisions.md` (ADR-015). Eval results on `/security` are historical evidence from when the assistant was live.
 

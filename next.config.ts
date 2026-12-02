@@ -29,7 +29,12 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["pdf-parse"],
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Always revalidate the service worker and manifest so installed apps pick up new versions.
+      { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }] },
+      { source: "/manifest.json", headers: [{ key: "Cache-Control", value: "no-cache" }] },
+    ];
   },
 };
 
