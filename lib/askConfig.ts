@@ -10,3 +10,6 @@ export function isAskAiEnabled(env: Record<string, string | undefined> = process
 
 export const AI_DISABLED_MESSAGE =
   "Ask Femi9's live AI answers are switched off right now. You can still read the full guides on the homepage, or try the quizzes and the packing checklist at /learn.";
+
+export const AI_FEATURES_DISABLED_MESSAGE =
+  "Femi9's live AI tools are switched off right now. You can still read the full guides, browse the curated yoga sequences, or try the quizzes and packing checklist at /learn.";

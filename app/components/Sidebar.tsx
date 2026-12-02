@@ -227,6 +227,9 @@ export default function Sidebar() {
           </p>
           <div className="space-y-0.5">
             <StoryNavLink href="/learn" label="Quizzes & Packing Game" emoji="🎯" accentColor="#f0abfc" />
+            <StoryNavLink href="/fruit-guide" label="Did You Know? Fruit Guide" emoji="🍓" accentColor="#fde047" />
+            <StoryNavLink href="/yoga-ai" label="Femi9 Yoga AI" emoji="🧘" accentColor="#6ee7b7" />
+            <StoryNavLink href="/fit-ai" label="Femi9 Fit AI" emoji="🥗" accentColor="#c4b5fd" />
           </div>
         </div>
 
