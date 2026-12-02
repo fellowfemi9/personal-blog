@@ -1,0 +1,77 @@
+{
+  "name": "Femi9 Power",
+  "short_name": "Femi9",
+  "description": "A practical guide for women navigating health, career, and motherhood — all at once.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d0520",
+  "theme_color": "#0d0520",
+  "categories": [
+    "health",
+    "lifestyle",
+    "fitness"
+  ],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Learn & Play",
+      "short_name": "Learn",
+      "description": "Quizzes and packing checklist",
+      "url": "/learn",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Yoga Sequences",
+      "short_name": "Yoga",
+      "description": "Curated yoga sequences",
+      "url": "/yoga-ai",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Did You Know?",
+      "short_name": "Fruit Guide",
+      "description": "Fruit stages and smart eating",
+      "url": "/fruit-guide",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "id": "/"
+}

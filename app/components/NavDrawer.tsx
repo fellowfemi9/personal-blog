@@ -135,7 +135,7 @@ export default function NavDrawer({ variant = "dark" }: Props) {
 
       {/* ── Backdrop ── */}
       <div
-        className="fixed inset-0 z-[9998] transition-opacity duration-300"
+        className="fixed inset-0 z-[9998] transition-opacity duration-300 md:hidden"
         style={{
           background: "rgba(0,0,0,0.55)",
           backdropFilter: "blur(3px)",
@@ -147,7 +147,7 @@ export default function NavDrawer({ variant = "dark" }: Props) {
 
       {/* ── Drawer ── */}
       <div
-        className="fixed top-0 left-0 h-[100dvh] z-[9999] flex flex-col overflow-hidden transition-transform duration-300 ease-out"
+        className="fixed top-0 left-0 h-[100dvh] z-[9999] flex flex-col overflow-hidden transition-transform duration-300 ease-out md:hidden"
         style={{
           width: "min(300px, 88vw)",
           background: "linear-gradient(160deg, #0d0520 0%, #160830 55%, #0d0520 100%)",
@@ -298,6 +298,16 @@ export default function NavDrawer({ variant = "dark" }: Props) {
           className="px-5 py-4 flex-shrink-0 space-y-2"
           style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}
         >
+          {[
+            { href: "/learn", label: "🎯 Learn & Play" },
+            { href: "/fruit-guide", label: "🍓 Did You Know?" },
+            { href: "/yoga-ai", label: "🧘 Femi9 Yoga AI" },
+            { href: "/fit-ai", label: "🥗 Femi9 Fit AI" },
+          ].map((l) => (
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="block text-white/60 hover:text-white text-sm transition-colors">
+              {l.label}
+            </Link>
+          ))}
           <Link
             href="/"
             onClick={() => setOpen(false)}

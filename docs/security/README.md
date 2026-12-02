@@ -81,6 +81,7 @@ Likelihood (L) and impact (I) are scored 1–5; Score = L×I.
 | Component | Detail |
 |---|---|
 | Model | Anthropic `claude-haiku-4-5-20251001`, max 350 output tokens (enforced in `app/api/ask/route.ts`) |
+| Additional AI tools | Femi9 Fit AI (`/api/fit-ai`, max 900 tokens) and Femi9 Yoga AI (`/api/yoga-ai`, max 1,200 tokens), behind the same flag, rate limit, and request guard (ADR-016). Not yet covered by the eval suite |
 | Deployment status | Live generation is **off by default** (ADR-015). It runs only when the server env var `ASK_AI_ENABLED` is exactly `true`; otherwise `/api/ask` returns a fixed message with no provider call |
 | Provider data use | Anthropic API (commercial terms; inputs not used for training by default) |
 | Knowledge source | `lib/blogContext.ts`: hand-curated summary of 5 published posts, split into 5 chunks |

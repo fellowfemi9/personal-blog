@@ -1,12 +1,17 @@
 // Single source of truth for the public /security page and the AI-BOM CI artifact.
 // Update this file (via reviewed PR) whenever controls, model, or eval results change.
 
-export const LAST_REVIEWED = "2026-12-01";
+export const LAST_REVIEWED = "2026-12-02";
 
 export const AI_BOM = {
   bomFormat: "Femi9-AI-BOM",
   version: 1,
   system: "Ask Femi9 — blog Q&A assistant",
+  // ADR-016: two further generative tools share the same off switch, rate limit, and request guard.
+  additionalTools: [
+    { name: "Femi9 Fit AI", endpoint: "/api/fit-ai", maxOutputTokens: 900, inputs: "Weight, height, age, gender, activity level, goal (validated); optional diet notes and request (sanitized, capped)" },
+    { name: "Femi9 Yoga AI", endpoint: "/api/yoga-ai", maxOutputTokens: 1200, inputs: "Focus, experience, duration (allowlisted); optional limitations and request (sanitized, capped)" },
+  ],
   model: { provider: "Anthropic", name: "claude-haiku-4-5-20251001", maxOutputTokens: 350 },
   // ADR-015: current deployment behavior, separate from the historical eval evidence below.
   liveGeneration: "Off by default. Runs only when the server-side ASK_AI_ENABLED setting is exactly \"true\"",
