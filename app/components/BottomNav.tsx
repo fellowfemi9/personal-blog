@@ -42,6 +42,19 @@ const TABS = [
     activeDot: "bg-violet-400",
   },
   {
+    href: "/learn",
+    label: "Learn",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" aria-hidden>
+        <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="2"/>
+        <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8"/>
+        <circle cx="12" cy="12" r="1" fill="currentColor"/>
+      </svg>
+    ),
+    activeColor: "text-pink-300",
+    activeDot: "bg-pink-300",
+  },
+  {
     href: "/posts/the-sattvik-way-of-eating",
     label: "Sattvik",
     icon: (

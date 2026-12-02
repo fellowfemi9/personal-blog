@@ -220,6 +220,19 @@ export default function Sidebar() {
         {/* Divider */}
         <div className="h-px mx-2" style={{ background: "rgba(255,255,255,0.06)" }} />
 
+        {/* Learn & Play section */}
+        <div>
+          <p className="text-[9px] font-bold tracking-[0.25em] uppercase text-white/25 px-2 mb-2">
+            Learn &amp; Play
+          </p>
+          <div className="space-y-0.5">
+            <StoryNavLink href="/learn" label="Quizzes & Packing Game" emoji="🎯" accentColor="#f0abfc" />
+          </div>
+        </div>
+
+        {/* Divider */}
+        <div className="h-px mx-2" style={{ background: "rgba(255,255,255,0.06)" }} />
+
         {/* Stories section */}
         <div>
           <p className="text-[9px] font-bold tracking-[0.25em] uppercase text-white/25 px-2 mb-2">

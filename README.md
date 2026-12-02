@@ -1,3 +1,36 @@
+# Femi9 Power
+
+Wellness and parenting guides built with Next.js (App Router), React, TypeScript, and Tailwind.
+
+## Learn & Play (`/learn`)
+
+Three short activities, linked from the sidebar and the mobile bottom nav:
+
+- **One-Minute Quiz:** five multiple-choice questions on practical planning and packing from the travel guide. Each answer shows an explanation and a link to its source, then a final score with **Play again**.
+- **Source Detective:** five questions using fictional examples about checking sources, spotting uncertainty, telling personal experience from general information, and protecting personal information.
+- **Pack Your Bag:** starter items from the travel checklists plus your own. Mark each one **Packed**, **Still needed**, or **Not relevant**, track progress, and use **Print my list** or **Reset list**. It's an organization aid, not a readiness check.
+
+The activities use **prepared content and ordinary application logic**, with no AI calls. Questions live in `lib/learn/questions.ts` (stable IDs, choices, answer, explanation, on-site source URL, `CONTENT_VERSION`). Progress is saved only in versioned browser storage ("Saved on this device"). Reset clears only that activity's key.
+
+## Live AI (Ask Femi9) is off by default
+
+`/api/ask` generates answers only when the **server** env var `ASK_AI_ENABLED` is exactly `true`. Missing or any other value means the route returns a fixed message pointing to the guides and `/learn`, with no provider call, and needs no API key. The homepage shows a Learn & Play card instead of the chat. To enable live AI deliberately:
+
+1. Set `ASK_AI_ENABLED=true` and `ANTHROPIC_API_KEY` (plus the Upstash vars for shared rate limiting) in the Vercel project, then redeploy.
+2. Re-run the eval against a preview first: `EVAL_BASE_URL=<preview-url> npm run eval` (this uses paid API calls).
+
+The existing validation, rate limits, guardrails, and 350-token output cap apply unchanged when enabled. See `docs/security/decisions.md` (ADR-015). Eval results on `/security` are historical evidence from when the assistant was live.
+
+## Checks
+
+```bash
+npm test          # offline unit tests (retrieval, sanitizer, upstream errors, AI gate with stubs, Learn & Play)
+npx tsc --noEmit  # type check
+npm run build     # production build
+```
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

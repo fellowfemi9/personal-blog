@@ -3,8 +3,15 @@ import { retrieve, INSTRUCTIONS } from "@/lib/retrieval";
 import { checkRateLimit, LIMIT } from "@/lib/rateLimit";
 import { sanitizeQuestion } from "@/lib/sanitize";
 import { classifyUpstreamError, CAPACITY_MESSAGE, GENERIC_ERROR_MESSAGE } from "@/lib/upstream";
+import { isAskAiEnabled, AI_DISABLED_MESSAGE } from "@/lib/askConfig";
 
-const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+// Created lazily, only after the ASK_AI_ENABLED check passes, so a disabled deployment
+// never initializes the provider and needs no API key (ADR-015).
+let client: Anthropic | null = null;
+function getClient(): Anthropic {
+  client ??= new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  return client;
+}
 
 const MAX_QUESTION_CHARS = 300; // matches the UI limit; enforced server-side (R-02)
 const MAX_BODY_BYTES = 2_000;
@@ -58,6 +65,15 @@ function isAllowedOrigin(req: Request): boolean {
 
 export async function POST(req: Request) {
   const started = Date.now();
+
+  // ADR-015: live generation is off unless ASK_AI_ENABLED is exactly "true". Checked before
+  // rate limiting, body parsing, retrieval, provider setup, or streaming.
+  if (!isAskAiEnabled()) {
+    log("disabled", {});
+    return new Response(AI_DISABLED_MESSAGE, {
+      headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Ask-Femi9": "disabled" },
+    });
+  }
 
   // R-01: shared sliding-window IP rate limit, checked before any other work
   const rl = await checkRateLimit(clientIp(req));
@@ -123,7 +139,7 @@ export async function POST(req: Request) {
   }
 
   // R-05: stop paying for tokens if the user navigates away
-  const stream = client.messages.stream(
+  const stream = getClient().messages.stream(
     {
       model: "claude-haiku-4-5",
       max_tokens: 350,

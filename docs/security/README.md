@@ -4,6 +4,9 @@
 **Related:** [Decision & risk log (ADRs)](decisions.md) · public summary at `/security`
 **Assessment date:** 2026-11-28 · **Owner:** Janane Suresh (Security TPM)
 
+
+> **Current deployment status (2026-12-01, ADR-015):** public live AI generation is off by default. The Ask Femi9 code, controls, and eval suite are kept, and the evaluation results below are **historical evidence** from runs on 2026-11-28/29 while the assistant was live. They were not re-run for the Learn & Play release. The `/learn` activities use prepared content and ordinary application logic, with no AI calls.
+
 ## 1. Architecture & data flow
 
 ```
@@ -77,7 +80,8 @@ Likelihood (L) and impact (I) are scored 1–5; Score = L×I.
 
 | Component | Detail |
 |---|---|
-| Model | Anthropic `claude-haiku-4-5-20251001`, max 400 output tokens |
+| Model | Anthropic `claude-haiku-4-5-20251001`, max 350 output tokens (enforced in `app/api/ask/route.ts`) |
+| Deployment status | Live generation is **off by default** (ADR-015). It runs only when the server env var `ASK_AI_ENABLED` is exactly `true`; otherwise `/api/ask` returns a fixed message with no provider call |
 | Provider data use | Anthropic API (commercial terms; inputs not used for training by default) |
 | Knowledge source | `lib/blogContext.ts`: hand-curated summary of 5 published posts, split into 5 chunks |
 | Retrieval | `lib/retrieval.ts`: BM25 ranking over an allowlist of published posts (single best source); no embeddings or vector DB needed at this corpus size |

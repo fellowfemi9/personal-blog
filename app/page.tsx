@@ -4,6 +4,8 @@ import { getAllPostsMeta } from "@/lib/posts";
 import NavDrawer from "@/app/components/NavDrawer";
 import CommentsSection from "@/app/components/CommentsSection";
 import AskFemi9 from "@/app/components/AskFemi9";
+import AskFemi9Paused from "@/app/components/AskFemi9Paused";
+import { isAskAiEnabled } from "@/lib/askConfig";
 
 const POSTS = [
   {
@@ -178,7 +180,7 @@ export default async function Home() {
       </div>
 
       {/* ── POSTS ── */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+      <div id="guides" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
         <div className="flex items-center gap-4 mb-12">
           <div>
             <p className="text-xs font-bold tracking-widest uppercase text-violet-500 mb-1">Guides & Stories</p>
@@ -254,9 +256,9 @@ export default async function Home() {
         </div>
       </div>
 
-      {/* ── ASK FEMI9 ── */}
+      {/* ── ASK FEMI9 (live AI only when the server flag ASK_AI_ENABLED is "true") ── */}
       <div style={{ background: "#f7f5f9" }}>
-        <AskFemi9 />
+        {isAskAiEnabled() ? <AskFemi9 /> : <AskFemi9Paused />}
       </div>
 
       {/* ── COMMENTS ── */}
