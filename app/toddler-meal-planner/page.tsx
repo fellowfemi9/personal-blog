@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import PageHeader from "@/app/components/PageHeader";
 import { DisclaimerBanner } from "@/app/components/HealthDisclaimer";
-import { CHOKING_HAZARDS, FEEDING_TIPS, REFERENCE_DRIS } from "@/lib/toddlerPlanner";
-import { MealPlanner, TargetsCalculator } from "./ToddlerPlanner";
+import { CHOKING_HAZARDS, FEEDING_TIPS, MEAL_IDEAS, RECIPE_BASICS, RECIPE_SOURCES, REFERENCE_DRIS } from "@/lib/toddlerPlanner";
+import { MealPlanner, RecipeBox, TargetsCalculator } from "./ToddlerPlanner";
 
 export const metadata: Metadata = {
   title: "Toddler Meal Planner | Femi9 Power",
-  description: "Estimate daily energy and macronutrient ranges for toddlers aged 1–3 and build a day of simple vegetarian meals, with allergen filters.",
+  description: "Simple, step-by-step Indian and vegetarian recipes for toddlers aged 1–3, a daily meal planner with allergen filters, and energy and macronutrient ranges.",
   alternates: { canonical: "/toddler-meal-planner" },
 };
 
@@ -32,9 +32,14 @@ export default function ToddlerMealPlannerPage() {
         <div className="text-center print:hidden">
           <h1 className="text-3xl sm:text-4xl font-black text-gray-900 mb-3" style={serif}>Toddler Meal Planner</h1>
           <p className="text-gray-600 text-sm sm:text-base">
-            For ages 1–3. Get a rough idea of daily energy and macronutrient ranges, then plan a day of simple, toddler-safe meals. Everything here is
-            prepared in advance from published reference values. Nothing is AI-generated.
+            For ages 1–3. Simple, step-by-step Indian and vegetarian recipes, a day planner, and a rough guide to daily energy and nutrients.
+            Everything is prepared in advance. Nothing is AI-generated.
           </p>
+          <nav aria-label="On this page" className="mt-5 flex flex-wrap justify-center gap-2 text-sm font-bold">
+            {[["#plan", "🍽️ Plan a day"], ["#recipes", "📖 Recipe box"], ["#ranges", "🧮 Daily ranges"], ["#safety", "⚠️ Choking safety"]].map(([href, label]) => (
+              <a key={href} href={href} className="min-h-10 inline-flex items-center rounded-full bg-white border border-emerald-200 px-4 text-emerald-800 hover:border-emerald-400">{label}</a>
+            ))}
+          </nav>
         </div>
 
         <div className="print:hidden"><DisclaimerBanner /></div>
@@ -50,6 +55,32 @@ export default function ToddlerMealPlannerPage() {
         </Card>
 
         <div className="print:hidden space-y-8">
+          <Card id="recipes" emoji="📖" title={`Recipe box (${MEAL_IDEAS.length} recipes)`}>
+            <p className="text-sm font-semibold text-gray-900 mb-2">Before you start</p>
+            <ul className="space-y-1.5 text-sm text-gray-700 leading-relaxed list-disc pl-5 mb-5">
+              {RECIPE_BASICS.map((t) => <li key={t}>{t}</li>)}
+            </ul>
+            <RecipeBox />
+          </Card>
+
+          <Card id="more-recipes" emoji="🔗" title="More Indian recipes for toddlers">
+            <p className="text-sm text-gray-700 mb-4">
+              Several recipes above are based on dishes from these collections. They&apos;re outside sites that Femi9 hasn&apos;t reviewed, so check each
+              recipe against your child&apos;s age, chewing, and allergies. Take your toddler&apos;s portion out before adding salt or spice, and skip added
+              sugar, jaggery, and honey.
+            </p>
+            <ul className="space-y-3">
+              {Object.values(RECIPE_SOURCES).map((src) => (
+                <li key={src.url} className="rounded-2xl border border-emerald-100 p-4">
+                  <a href={src.url} target="_blank" rel="noopener noreferrer" className="font-bold text-emerald-800 underline underline-offset-2">
+                    {src.name} ↗
+                  </a>
+                  <p className="text-xs text-gray-600 mt-1">{src.note}</p>
+                </li>
+              ))}
+            </ul>
+          </Card>
+
           <Card id="safety" emoji="⚠️" title="Choking safety">
             <p className="text-sm text-gray-700 leading-relaxed">{CHOKING_HAZARDS}</p>
           </Card>

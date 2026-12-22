@@ -14,7 +14,7 @@ The activities use **prepared content and ordinary application logic**, with no 
 
 ## Other tools
 
-- **Toddler Meal Planner (`/toddler-meal-planner`):** energy and macronutrient ranges for ages 1–3 (DRI reference values, no AI) and a day of prepared, toddler-safe meal ideas with allergen filters. Inputs are never saved. Logic is in `lib/toddlerPlanner.ts` (ADR-019).
+- **Toddler Meal Planner (`/toddler-meal-planner`):** energy and macronutrient ranges for ages 1–3 (DRI reference values, no AI) a day planner, and a 35-recipe box of simple, step-by-step Indian and vegetarian recipes with allergen filters, plus links to two outside recipe collections. Inputs are never saved. Logic is in `lib/toddlerPlanner.ts` (ADR-019).
 - **Did You Know? (`/fruit-guide`):** static guide to fruit ripeness, storage, and pairing. No AI.
 - **Femi9 Yoga AI (`/yoga-ai`):** curated Sequence Library (static) plus an AI sequence generator.
 - **Femi9 Fit AI (`/fit-ai`):** nutrition estimates and AI recipes.
