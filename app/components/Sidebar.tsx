@@ -60,6 +60,20 @@ const MOTHERHOOD = [
       { label: "Safety Warnings", emoji: "⚠️", href: "/posts/traveling-with-a-newborn#warnings" },
     ],
   },
+  {
+    id: "toddler",
+    label: "Baby & Toddler Nutrition",
+    emoji: "🥕",
+    href: "/posts/toddler-nutrition",
+    accentColor: "#fb923c",
+    iconBg: "rgba(251,146,60,0.15)",
+    subsections: [
+      { label: "6–9 Months", emoji: "🥣", href: "/posts/toddler-nutrition#6-9mo" },
+      { label: "9–12 Months", emoji: "🍌", href: "/posts/toddler-nutrition#9-12mo" },
+      { label: "1–2 Years", emoji: "🧒", href: "/posts/toddler-nutrition#12-24mo" },
+      { label: "2–3 Years", emoji: "🍽️", href: "/posts/toddler-nutrition#24-36mo" },
+    ],
+  },
 ];
 
 const SATTVIK = {
