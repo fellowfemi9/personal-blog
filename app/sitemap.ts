@@ -3,7 +3,7 @@ import { GUIDES, absoluteUrl, guidePath } from "@/lib/guides";
 import { storyPath } from "@/lib/agentContent";
 import { getAllStories } from "@/lib/stories";
 
-const PAGES = ["/", "/agents", "/learn", "/toddler-meal-planner", "/stories", "/fruit-guide", "/security", "/contact"];
+const PAGES = ["/", "/agents", "/learn", "/posts/yoga", "/posts/recipes", "/toddler-meal-planner", "/stories", "/fruit-guide", "/security", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

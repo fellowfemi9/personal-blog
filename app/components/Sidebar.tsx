@@ -91,6 +91,32 @@ const SATTVIK = {
   ],
 };
 
+const YOGA = {
+  id: "yoga",
+  label: "Yoga Sequences",
+  emoji: "🧘",
+  href: "/posts/yoga",
+  accentColor: "#6ee7b7",
+  iconBg: "rgba(110,231,183,0.15)",
+  subsections: [
+    { label: "Morning Energy Flow", emoji: "☀️", href: "/posts/yoga#morning-energy" },
+    { label: "Stress Melt & Release", emoji: "🌿", href: "/posts/yoga#stress-melt" },
+  ],
+};
+
+const RECIPES = {
+  id: "recipes",
+  label: "Recipes",
+  emoji: "🍲",
+  href: "/posts/recipes",
+  accentColor: "#fbbf24",
+  iconBg: "rgba(251,191,36,0.15)",
+  subsections: [
+    { label: "Recipe Box", emoji: "📖", href: "/posts/recipes" },
+    { label: "Toddler Meal Planner", emoji: "🍽️", href: "/toddler-meal-planner" },
+  ],
+};
+
 function NavItem({
   item,
 }: {
@@ -231,6 +257,8 @@ export default function Sidebar() {
             Wellness
           </p>
           <NavItem item={SATTVIK} />
+          <NavItem item={YOGA} />
+          <NavItem item={RECIPES} />
         </div>
 
         {/* Divider */}
