@@ -300,9 +300,11 @@ export default function NavDrawer({ variant = "dark" }: Props) {
         >
           {[
             { href: "/learn", label: "🎯 Learn & Play" },
+            { href: "/toddler-meal-planner", label: "🍽️ Toddler Meal Planner" },
             { href: "/fruit-guide", label: "🍓 Did You Know?" },
             { href: "/yoga-ai", label: "🧘 Femi9 Yoga AI" },
             { href: "/fit-ai", label: "🥗 Femi9 Fit AI" },
+            { href: "/agents", label: "🤖 Use Femi9 with your AI" },
           ].map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="block text-white/60 hover:text-white text-sm transition-colors">
               {l.label}

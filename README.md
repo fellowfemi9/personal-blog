@@ -14,10 +14,21 @@ The activities use **prepared content and ordinary application logic**, with no 
 
 ## Other tools
 
+- **Toddler Meal Planner (`/toddler-meal-planner`):** energy and macronutrient ranges for ages 1–3 (DRI reference values, no AI) and a day of prepared, toddler-safe meal ideas with allergen filters. Inputs are never saved. Logic is in `lib/toddlerPlanner.ts` (ADR-019).
 - **Did You Know? (`/fruit-guide`):** static guide to fruit ripeness, storage, and pairing. No AI.
 - **Femi9 Yoga AI (`/yoga-ai`):** curated Sequence Library (static) plus an AI sequence generator.
 - **Femi9 Fit AI (`/fit-ai`):** nutrition estimates and AI recipes.
 - **Installable app (PWA):** manifest plus `public/sw.js`. Pages load network-first, so new deploys appear on the next launch; installed apps update and reload automatically. Bump `VERSION` in `sw.js` when you change its caching rules.
+
+## Use Femi9 with your AI (`/agents`)
+
+The site has an agent layer on top of the human pages, all built from one registry, `lib/guides.ts`:
+
+- **MCP server at `/mcp`:** read-only, no sign-in, and no model calls. A visitor's own assistant (Claude, ChatGPT, Cursor, VS Code, Claude Code) can search the guides, read guides and stories, and cite them. Logic is in `lib/mcp.ts`, the transport in `app/mcp/route.ts`. Connection steps are on `/agents`. See ADR-018.
+- **Discovery:** `/llms.txt`, `/llms-full.txt`, markdown for every guide and story (`/posts/<slug>.md`, or `Accept: text/markdown`), `robots.txt`, `sitemap.xml`, `/.well-known/mcp/server-card.json`, `Link` headers, and JSON-LD.
+- **Adding a guide:** add it to the `GUIDES` registry and add its `SECTION n` to `lib/blogContext.ts`. It then shows up in search, MCP, markdown, llms.txt, and the sitemap.
+
+Try it locally: `npm run build && npm start`, then `claude mcp add --transport http femi9-local http://localhost:3000/mcp`.
 
 ## Live AI is off by default
 
@@ -31,7 +42,7 @@ The existing validation, rate limits, guardrails, and 350-token output cap apply
 ## Checks
 
 ```bash
-npm test          # offline unit tests (retrieval, sanitizer, upstream errors, AI gate with stubs, Learn & Play)
+npm test          # offline unit tests (retrieval, sanitizer, upstream errors, AI gate with stubs, Learn & Play, MCP server)
 npx tsc --noEmit  # type check
 npm run build     # production build
 ```
