@@ -73,6 +73,7 @@ const MOTHERHOOD = [
       { label: "1–2 Years", emoji: "🧒", href: "/posts/toddler-nutrition#12-24mo" },
       { label: "2–3 Years", emoji: "🍽️", href: "/posts/toddler-nutrition#24-36mo" },
       { label: "Introducing Allergens", emoji: "🥜", href: "/posts/toddler-nutrition#allergens" },
+      { label: "Toddler Meal Planner", emoji: "🍽️", href: "/toddler-meal-planner" },
     ],
   },
 ];
@@ -242,10 +243,7 @@ export default function Sidebar() {
           </p>
           <div className="space-y-0.5">
             <StoryNavLink href="/learn" label="Quizzes & Packing Game" emoji="🎯" accentColor="#f0abfc" />
-            <StoryNavLink href="/toddler-meal-planner" label="Toddler Meal Planner" emoji="🍽️" accentColor="#6ee7b7" />
             <StoryNavLink href="/fruit-guide" label="Did You Know? Fruit Guide" emoji="🍓" accentColor="#fde047" />
-            <StoryNavLink href="/yoga-ai" label="Femi9 Yoga AI" emoji="🧘" accentColor="#6ee7b7" />
-            <StoryNavLink href="/fit-ai" label="Femi9 Fit AI" emoji="🥗" accentColor="#c4b5fd" />
             <StoryNavLink href="/agents" label="Use Femi9 with your AI" emoji="🤖" accentColor="#a78bfa" />
           </div>
         </div>
