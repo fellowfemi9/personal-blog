@@ -176,7 +176,8 @@ function listResources() {
 }
 
 function readResource(uri: string) {
-  const m = /^https:\/\/femi9power\.com\/(posts|stories)\/([a-z0-9-]{1,100})\.md$/.exec(uri);
+  // Only our own origin, and only /posts/<slug>.md or /stories/<slug>.md.
+  const m = uri.startsWith(SITE_URL + "/") ? /^\/(posts|stories)\/([a-z0-9-]{1,100})\.md$/.exec(uri.slice(SITE_URL.length)) : null;
   const md = m && (m[1] === "posts" ? guideMarkdown(m[2]) : storyMarkdown(m[2]));
   if (!md) throw new RpcError(RPC.RESOURCE_NOT_FOUND, "Resource not found");
   return { contents: [{ uri, mimeType: "text/markdown", text: md }] };
