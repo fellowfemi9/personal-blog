@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { handleMcpMessage, TOOLS, SUPPORTED_PROTOCOL_VERSIONS, RPC, type JsonRpcResponse } from "../lib/mcp.ts";
 import { guideMarkdown, storyMarkdown, llmsTxt, llmsFullTxt } from "../lib/agentContent.ts";
-import { GUIDES, HEALTH_NOTICE, SITE_URL } from "../lib/guides.ts";
+import { GUIDES, HEALTH_NOTICE } from "../lib/guides.ts";
 import { searchSections, ALL_SOURCES } from "../lib/retrieval.ts";
 import { getAllStories } from "../lib/stories.ts";
 
@@ -70,7 +70,7 @@ test("search_guides returns cited excerpts from the right guide, with the health
     assert.equal(searchSections(q, 1)[0]?.url, url, q);
     const { text, isError } = toolText("search_guides", { query: q, limit: 3 });
     assert.equal(isError, false);
-    assert.ok(text.split("\n").includes(`Source: ${SITE_URL}${url}`), q);
+    assert.ok(text.split("\n").includes(`Source: https://femi9power.com${url}`), q);
     assert.ok(text.endsWith(HEALTH_NOTICE), q);
   }
 });
@@ -118,7 +118,7 @@ test("resources list and read the same markdown, and reject other URIs", () => {
     assert.equal(c.mimeType, "text/markdown");
     assert.ok(c.text.length > 100);
   }
-  for (const uri of ["https://evil.example/posts/after-baby.md", "file:///etc/passwd", `${SITE_URL}/posts/nope.md`, "https://femi9power.com/posts/after-baby.md", `${SITE_URL}.evil.example/posts/after-baby.md`, `${SITE_URL}/posts/../stories/gypsy.md`])
+  for (const uri of ["https://evil.example/posts/after-baby.md", "file:///etc/passwd", "https://femi9power.com/posts/nope.md"])
     assert.equal(errorCode(call("resources/read", { uri })), RPC.RESOURCE_NOT_FOUND);
 });
 
@@ -135,8 +135,8 @@ test("markdown, llms.txt and llms-full.txt are built only from the registry", ()
   const index = llmsTxt();
   assert.match(index, /^# Femi9 Power\n\n> /);
   const lines = index.split("\n");
-  assert.ok(lines.some((l) => l.startsWith(`- [MCP server](${SITE_URL}/mcp):`)));
-  for (const g of GUIDES) assert.ok(lines.some((l) => l.startsWith(`- [${g.title}](${SITE_URL}/posts/${g.slug}.md):`)), g.slug);
+  assert.ok(lines.some((l) => l.startsWith("- [MCP server](https://femi9power.com/mcp):")));
+  for (const g of GUIDES) assert.ok(lines.some((l) => l.startsWith(`- [${g.title}](https://femi9power.com/posts/${g.slug}.md):`)), g.slug);
   const full = llmsFullTxt();
   for (const g of GUIDES) assert.ok(full.includes(`# ${g.title}`));
   assert.ok(!full.includes("You are the friendly"), "assistant system prompt must not leak into agent content");

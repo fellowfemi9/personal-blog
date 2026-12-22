@@ -40,7 +40,7 @@ const jsonLd = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL("https://femi9power.com"),
   title: "Femi9 Power",
   description: "Femi9 Power — a personal blog by Janane Suresh",
   manifest: "/manifest.json",

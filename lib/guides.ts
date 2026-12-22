@@ -6,8 +6,7 @@
 // content-reviewed knowledge base (ADR-014). Only guides listed here are exposed to
 // AI tools or agents.
 
-// Canonical address (ADR-020). The PWA, links, sitemap, llms.txt, and MCP all use it.
-export const SITE_URL = "https://femi9power.vercel.app";
+export const SITE_URL = "https://femi9power.com";
 export const SITE_NAME = "Femi9 Power";
 export const SITE_DESCRIPTION =
   "Wellness and parenting guides covering pregnancy, delivery and postpartum recovery, baby's first year, sattvik nutrition, and traveling with a newborn.";
