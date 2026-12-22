@@ -102,6 +102,7 @@ const SATTVIK_NAV = [
     iconBg: "rgba(110,231,183,0.15)",
     subsections: [
       { label: "Pose Library", emoji: "📸", href: "/posts/yoga#poses" },
+      { label: "Prenatal Yoga", emoji: "🤰", href: "/posts/yoga#prenatal" },
       { label: "Morning Energy Flow", emoji: "☀️", href: "/posts/yoga#morning-energy" },
       { label: "Stress Melt & Release", emoji: "🌿", href: "/posts/yoga#stress-melt" },
       { label: "Deep Hip Opening", emoji: "🤸", href: "/posts/yoga#hip-opening" },
@@ -121,7 +122,7 @@ const SATTVIK_NAV = [
     iconBg: "rgba(251,191,36,0.15)",
     subsections: [
       { label: "Femi9 Fit (for mom)", emoji: "💪", href: "/posts/recipes#fit" },
-      { label: "For Little Ones", emoji: "🧒", href: "/posts/recipes#kids" },
+      { label: "Toddler-Friendly Recipes", emoji: "🧒", href: "/posts/recipes#kids" },
       { label: "Toddler Meal Planner", emoji: "🍽️", href: "/toddler-meal-planner" },
     ],
   },

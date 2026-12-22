@@ -5,7 +5,7 @@ import { POSES } from "../lib/yogaPoses.ts";
 import { existsSync } from "node:fs";
 
 test("Femi9 Fit recipes declare allergens and make no health claims", () => {
-  const hints: [string, RegExp][] = [["dairy", /\bmilk(?! of choice)|yogurt|cheese|feta|paneer|ghee/i], ["egg", /\begg/i], ["nuts", /almond|peanut|cashew/i], ["sesame", /sesame|tahini/i], ["gluten", /wheat|barley|semolina/i]];
+  const hints: [string, RegExp][] = [["dairy", /(?<!almond )\bmilk(?! of choice)|yogurt|cheese|feta|paneer|ghee/i], ["egg", /\begg/i], ["nuts", /almond|peanut|cashew/i], ["sesame", /sesame|tahini/i], ["gluten", /wheat|barley|semolina/i]];
   for (const m of FIT_RECIPES) {
     const t = [m.how, ...m.recipe.ingredients, ...m.recipe.steps].join(" ");
     for (const [a, re] of hints) if (re.test(t)) assert.ok((m.allergens as string[]).includes(a), `${m.id} should list ${a}`);

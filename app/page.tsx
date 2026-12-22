@@ -109,7 +109,7 @@ const POSTS = [
   {
     href: "/posts/recipes",
     title: "Recipes for the Family",
-    description: "Femi9 Fit recipes for mom, including seed cycling, plus simple Indian and vegetarian recipes for little ones, with checklists and allergen filters.",
+    description: "Femi9 Fit recipes for mom, including seed cycling, plus toddler-friendly Indian and vegetarian recipes, with checklists and allergen filters.",
     tag: "Recipes",
     gradient: "from-amber-500 via-orange-400 to-rose-400",
     tagBg: "bg-amber-50 text-amber-700 border border-amber-200",

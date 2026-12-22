@@ -4,6 +4,8 @@ import PageHeader from "@/app/components/PageHeader";
 import { DisclaimerBanner } from "@/app/components/HealthDisclaimer";
 import YogaChecklist from "./YogaChecklist";
 import PoseLibrary from "./PoseLibrary";
+import Image from "next/image";
+import { PRENATAL_POSES, PRENATAL_SAFETY } from "@/lib/prenatalPoses";
 
 export const metadata: Metadata = { title: "Personal Yoga Guide | Femi9 Power", description: "Your personal yoga guide: curated sequences for every level, as step-by-step pose checklists." };
 
@@ -34,6 +36,22 @@ export default function YogaGuide() {
         </section>
         <h2 className="text-xl font-black text-gray-900 pt-2">🧘 Curated sequences</h2>
         <YogaChecklist />
+        <section id="prenatal" className="scroll-mt-20 space-y-3 pt-4">
+          <h2 className="text-xl font-black text-gray-900">🤰 Prenatal yoga</h2>
+          <ul className="rounded-xl bg-rose-50 border border-rose-200 p-4 text-sm text-rose-900 list-disc pl-8 space-y-1">{PRENATAL_SAFETY.map((t) => <li key={t}>{t}</li>)}</ul>
+          <ul className="grid sm:grid-cols-2 gap-4">
+            {PRENATAL_POSES.map((p) => (
+              <li key={p.id} className="rounded-2xl bg-white border border-rose-100 overflow-hidden">
+                <div className="relative aspect-[4/3] bg-rose-50"><Image src={p.image} alt={`Prenatal ${p.name} demonstrated`} fill sizes="(min-width: 640px) 360px, 100vw" className="object-cover" /></div>
+                <div className="p-4 text-sm">
+                  <p className="font-bold text-gray-900">{p.name} <span className="font-normal text-gray-500">· {p.hold}</span></p>
+                  <p className="text-gray-700 mt-1">{p.cue}</p>
+                  <p className="text-gray-500 text-xs mt-1">✨ {p.why}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
         <section id="poses" className="scroll-mt-20 space-y-3 pt-4">
           <h2 className="text-xl font-black text-gray-900">📸 Pose library</h2>
           <p className="text-sm text-gray-600">Femi9&apos;s own poses, from beginner to advanced, with alignment cues, breath, and when to skip. Tick off the ones you practice.</p>
