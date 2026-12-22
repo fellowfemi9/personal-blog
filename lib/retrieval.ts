@@ -4,6 +4,7 @@
 // can never surface user-submitted or private data (data-classification control).
 
 import { BLOG_CONTEXT } from "./blogContext.ts";
+import { GUIDES, guidePath } from "./guides.ts";
 
 export interface Source {
   id: number;
@@ -25,15 +26,11 @@ interface Chunk extends Source {
   titleTerms: Set<string>;
 }
 
-// Section number in blogContext.ts -> published post. Allowlist: a section with no
-// entry here is never retrievable.
-const SOURCES: Record<number, { title: string; url: string }> = {
-  1: { title: "Hey Pregnant Mama", url: "/posts/hey-pregnant-mama" },
-  2: { title: "After Baby", url: "/posts/after-baby" },
-  3: { title: "Baby's First Year", url: "/posts/babys-first-year" },
-  4: { title: "The Sattvik Way of Eating", url: "/posts/the-sattvik-way-of-eating" },
-  5: { title: "Traveling with a Newborn", url: "/posts/traveling-with-a-newborn" },
-};
+// Section number in blogContext.ts -> published post, from the shared guide registry.
+// Allowlist: a section with no registry entry is never retrievable.
+const SOURCES: Record<number, { title: string; url: string }> = Object.fromEntries(
+  GUIDES.map((g) => [g.section, { title: g.title, url: guidePath(g) }])
+);
 
 const STOPWORDS = new Set(
   "a an the and or but if of to in on at for with from by is are was were be been am i me my we you your it its this that these those what which who whom how when where why can could should would do does did have has had will shall may might must not no so than too very just about into over after before during while any some all more most other such only own same few each both there their them they he she his her our us also get".split(" ")
@@ -156,8 +153,8 @@ const MAX_CHUNKS = 1; // see ADR-002: single best source keeps citations exact
 const MAX_SECTIONS = 2;
 const MAX_CONTEXT_WORDS = 700;
 
-export function retrieve(question: string): Retrieval {
-  // Query terms with weights: words the user typed = 1, synonym expansions = 0.5
+// Query terms with weights: words the user typed = 1, synonym expansions = 0.5
+function queryTerms(question: string): Map<string, number> {
   const q = new Map<string, number>();
   for (const t of tokenize(question)) q.set(t, 1);
   for (const t of [...q.keys()]) {
@@ -166,6 +163,11 @@ export function retrieve(question: string): Retrieval {
       if (!q.has(st)) q.set(st, 0.5);
     }
   }
+  return q;
+}
+
+export function retrieve(question: string): Retrieval {
+  const q = queryTerms(question);
 
   const scored = CHUNKS.map((c) => {
     let score = 0;
@@ -234,4 +236,52 @@ function buildContext(picks: { c: Chunk; sections: Section[] }[]): string {
         .join("\n\n")
     : "(No blog content matched this question.)";
   return `RETRIEVED BLOG CONTENT (answer ONLY from this):\n${body}`;
+}
+
+// ── Agent access (MCP server, markdown views) ────────────────────────────────
+// Same approved corpus as the Ask Femi9 assistant, exposed section by section.
+
+export interface GuideDoc extends Source {
+  header: string;
+  sections: string[]; // verbatim headed sections, in page order
+}
+
+export const GUIDE_DOCS: GuideDoc[] = CHUNKS.map((c) => ({
+  id: c.id,
+  title: c.title,
+  url: c.url,
+  header: c.header,
+  sections: c.sections.map((s) => s.text),
+}));
+
+export interface SectionHit extends Source {
+  text: string;
+  score: number;
+}
+
+// Rank every headed section across all guides with BM25 (sections are the
+// documents here), so an agent gets several focused excerpts, not one whole post.
+const ALL_SECTIONS = CHUNKS.flatMap((c) => c.sections.map((s) => ({ c, s })));
+const SEC_AVG = ALL_SECTIONS.reduce((a, x) => a + x.s.words, 0) / (ALL_SECTIONS.length || 1);
+const SEC_DF = new Map<string, number>();
+for (const { s } of ALL_SECTIONS) for (const t of s.tf.keys()) SEC_DF.set(t, (SEC_DF.get(t) ?? 0) + 1);
+
+export function searchSections(question: string, limit = 5): SectionHit[] {
+  const q = queryTerms(question);
+  const n = ALL_SECTIONS.length;
+  return ALL_SECTIONS.map(({ c, s }) => {
+    let score = 0;
+    for (const [t, w] of q) {
+      const f = s.tf.get(t);
+      if (!f) continue;
+      const d = SEC_DF.get(t) ?? 0;
+      score += w * Math.log(1 + (n - d + 0.5) / (d + 0.5)) * (f * (K1 + 1)) / (f + K1 * (1 - B + (B * s.words) / SEC_AVG));
+    }
+    // Typed words in the guide title break ties toward the right guide.
+    if (score > 0) for (const [t, w] of q) if (w === 1 && c.titleTerms.has(t)) score += 0.5;
+    return { id: c.id, title: c.title, url: c.url, text: s.text, score };
+  })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, Math.max(1, Math.min(limit, 10)));
 }

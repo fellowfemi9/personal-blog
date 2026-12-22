@@ -25,12 +25,37 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
 ];
 
+// Agent discovery (ADR-018): every page advertises llms.txt and the MCP server card;
+// guides and stories also advertise their markdown version.
+const agentLinks = '</llms.txt>; rel="describedby"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"';
+
 const nextConfig: NextConfig = {
   serverExternalPackages: ["pdf-parse"],
   poweredByHeader: false,
+  // The MCP route reads published stories from disk at request time.
+  outputFileTracingIncludes: { "/mcp": ["./content/stories/**/*.json"] },
+  async rewrites() {
+    // Markdown for agents: /posts/<slug>.md, or the normal URL with Accept: text/markdown.
+    const markdown = (section: "posts" | "stories") => [
+      { source: `/${section}/:slug([a-z0-9-]+)\\.md`, destination: `/md/${section}/:slug` },
+      {
+        source: `/${section}/:slug([a-z0-9-]+)`,
+        has: [{ type: "header" as const, key: "accept", value: "(.*)text/markdown(.*)" }],
+        destination: `/md/${section}/:slug`,
+      },
+    ];
+    return { beforeFiles: [...markdown("posts"), ...markdown("stories")], afterFiles: [], fallback: [] };
+  },
   async headers() {
     return [
-      { source: "/:path*", headers: securityHeaders },
+      { source: "/:path*", headers: [...securityHeaders, { key: "Link", value: agentLinks }] },
+      ...(["posts", "stories"] as const).map((section) => ({
+        source: `/${section}/:slug([a-z0-9-]+)`,
+        headers: [
+          { key: "Link", value: `</${section}/:slug.md>; rel="alternate"; type="text/markdown", ${agentLinks}` },
+          { key: "Vary", value: "Accept" },
+        ],
+      })),
       // Always revalidate the service worker and manifest so installed apps pick up new versions.
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }] },
       { source: "/manifest.json", headers: [{ key: "Cache-Control", value: "no-cache" }] },
