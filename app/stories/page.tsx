@@ -28,7 +28,7 @@ const CATEGORY_COLORS: Record<string, string> = {
 export default function StoriesPage() {
   const allStories = getAllStories();
   const featured = allStories.find((s) => s.featured);
-  const rest = allStories.filter((s) => !s.featured);
+  const rest = allStories.filter((s) => s !== featured); // other featured stories still appear in the list
   return (
     <div
       className="min-h-screen overflow-x-hidden"

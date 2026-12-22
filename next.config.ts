@@ -34,6 +34,13 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // The MCP route reads published stories from disk at request time.
   outputFileTracingIncludes: { "/mcp": ["./content/stories/**/*.json"] },
+  // AI tools retired: their non-AI content now lives in guides.
+  async redirects() {
+    return [
+      { source: "/yoga-ai", destination: "/posts/yoga", permanent: false },
+      { source: "/fit-ai", destination: "/posts/recipes", permanent: false },
+    ];
+  },
   async rewrites() {
     // Markdown for agents: /posts/<slug>.md, or the normal URL with Accept: text/markdown.
     const markdown = (section: "posts" | "stories") => [

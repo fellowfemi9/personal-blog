@@ -91,6 +91,38 @@ const SATTVIK = {
   ],
 };
 
+const YOGA = {
+  id: "yoga",
+  label: "Personal Yoga Guide",
+  emoji: "🧘",
+  href: "/posts/yoga",
+  accentColor: "#6ee7b7",
+  iconBg: "rgba(110,231,183,0.15)",
+  subsections: [
+    { label: "Morning Energy Flow", emoji: "☀️", href: "/posts/yoga#morning-energy" },
+    { label: "Stress Melt & Release", emoji: "🌿", href: "/posts/yoga#stress-melt" },
+    { label: "Deep Hip Opening", emoji: "🤸", href: "/posts/yoga#hip-opening" },
+    { label: "Back Pain Relief", emoji: "🔙", href: "/posts/yoga#back-relief" },
+    { label: "Sleep Wind-Down", emoji: "😴", href: "/posts/yoga#sleep-wind-down" },
+    { label: "Weight Loss Flow", emoji: "🔥", href: "/posts/yoga#weight-loss" },
+    { label: "Muscle Toning & Sculpt", emoji: "💎", href: "/posts/yoga#muscle-toning" },
+    { label: "Hormonal Balance Flow", emoji: "🌸", href: "/posts/yoga#hormone-balance" },
+  ],
+};
+
+const RECIPES = {
+  id: "recipes",
+  label: "Recipes",
+  emoji: "🍲",
+  href: "/posts/recipes",
+  accentColor: "#fbbf24",
+  iconBg: "rgba(251,191,36,0.15)",
+  subsections: [
+    { label: "Recipe Box", emoji: "📖", href: "/posts/recipes" },
+    { label: "Toddler Meal Planner", emoji: "🍽️", href: "/toddler-meal-planner" },
+  ],
+};
+
 function NavItem({
   item,
 }: {
@@ -231,6 +263,8 @@ export default function Sidebar() {
             Wellness
           </p>
           <NavItem item={SATTVIK} />
+          <NavItem item={YOGA} />
+          <NavItem item={RECIPES} />
         </div>
 
         {/* Divider */}

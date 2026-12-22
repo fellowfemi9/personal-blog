@@ -90,6 +90,36 @@ const POSTS = [
       </svg>
     ),
   },
+  {
+    href: "/posts/yoga",
+    title: "Personal Yoga Guide",
+    description: "Curated yoga sequences for every level, from energy and stress relief to sleep and strength, as step-by-step pose checklists.",
+    tag: "Yoga",
+    gradient: "from-emerald-500 via-teal-400 to-cyan-400",
+    tagBg: "bg-emerald-50 text-emerald-700 border border-emerald-200",
+    accent: "group-hover:text-emerald-600",
+    icon: (
+      <svg viewBox="0 0 40 40" fill="none" className="w-10 h-10" aria-hidden>
+        <circle cx="20" cy="20" r="9" fill="white" fillOpacity="0.3"/>
+        <circle cx="20" cy="20" r="4" fill="white" fillOpacity="0.5"/>
+      </svg>
+    ),
+  },
+  {
+    href: "/posts/recipes",
+    title: "Recipes",
+    description: "Simple Indian and vegetarian recipes with ingredient checklists, numbered steps, and allergen filters.",
+    tag: "Recipes",
+    gradient: "from-amber-500 via-orange-400 to-rose-400",
+    tagBg: "bg-amber-50 text-amber-700 border border-amber-200",
+    accent: "group-hover:text-amber-600",
+    icon: (
+      <svg viewBox="0 0 40 40" fill="none" className="w-10 h-10" aria-hidden>
+        <circle cx="20" cy="20" r="9" fill="white" fillOpacity="0.3"/>
+        <circle cx="20" cy="20" r="4" fill="white" fillOpacity="0.5"/>
+      </svg>
+    ),
+  },
 ];
 
 const PILLARS = [
