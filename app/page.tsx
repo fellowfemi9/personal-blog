@@ -92,8 +92,8 @@ const POSTS = [
   },
   {
     href: "/posts/yoga",
-    title: "Yoga Sequences",
-    description: "Curated yoga flows for energy, stress relief, and recovery, as step-by-step pose checklists.",
+    title: "Personal Yoga Guide",
+    description: "Curated yoga sequences for every level, from energy and stress relief to sleep and strength, as step-by-step pose checklists.",
     tag: "Yoga",
     gradient: "from-emerald-500 via-teal-400 to-cyan-400",
     tagBg: "bg-emerald-50 text-emerald-700 border border-emerald-200",

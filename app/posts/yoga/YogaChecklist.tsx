@@ -4,9 +4,13 @@
 import { useEffect, useState } from "react";
 import { SEQUENCES } from "@/lib/yogaSequences";
 
+const LEVELS = ["Everyone", "Beginner", "Intermediate"] as const;
+
 export default function YogaChecklist() {
   const [id, setId] = useState<string>(SEQUENCES[0].id);
   const [done, setDone] = useState<Record<string, boolean>>({});
+  const [level, setLevel] = useState<(typeof LEVELS)[number]>("Everyone");
+  const shown = SEQUENCES.filter((x) => level === "Everyone" || x.level === "All levels" || x.level.includes(level));
   useEffect(() => {
     const sync = () => { const h = window.location.hash.slice(1); if (SEQUENCES.some((s) => s.id === h)) setId(h); };
     const t = setTimeout(sync, 0);
@@ -18,8 +22,17 @@ export default function YogaChecklist() {
 
   return (
     <div className="space-y-5">
+      <div role="group" aria-label="Your level" className="flex flex-wrap items-center gap-2">
+        <span className="text-sm font-semibold text-gray-700">Your level:</span>
+        {LEVELS.map((l) => (
+          <button key={l} type="button" aria-pressed={l === level} onClick={() => setLevel(l)}
+            className={`min-h-9 rounded-lg px-3 text-xs font-bold border ${l === level ? "bg-gray-900 border-gray-900 text-white" : "bg-white border-gray-200 text-gray-700"}`}>
+            {l}
+          </button>
+        ))}
+      </div>
       <div role="group" aria-label="Sequence" className="flex flex-wrap gap-2">
-        {SEQUENCES.map((x) => (
+        {shown.map((x) => (
           <button key={x.id} id={x.id} type="button" aria-pressed={x.id === id} onClick={() => setId(x.id)}
             className={`scroll-mt-20 min-h-10 rounded-full px-4 text-sm font-bold border ${x.id === id ? "bg-emerald-600 border-emerald-600 text-white" : "bg-white border-emerald-200 text-emerald-800"}`}>
             {x.emoji} {x.title}

@@ -95,7 +95,7 @@ const SATTVIK_NAV = [
   },
   {
     id: "yoga",
-    label: "Yoga Sequences",
+    label: "Personal Yoga Guide",
     emoji: "🧘",
     href: "/posts/yoga",
     accentColor: "#6ee7b7",
@@ -103,6 +103,12 @@ const SATTVIK_NAV = [
     subsections: [
       { label: "Morning Energy Flow", emoji: "☀️", href: "/posts/yoga#morning-energy" },
       { label: "Stress Melt & Release", emoji: "🌿", href: "/posts/yoga#stress-melt" },
+      { label: "Deep Hip Opening", emoji: "🤸", href: "/posts/yoga#hip-opening" },
+      { label: "Back Pain Relief", emoji: "🔙", href: "/posts/yoga#back-relief" },
+      { label: "Sleep Wind-Down", emoji: "😴", href: "/posts/yoga#sleep-wind-down" },
+      { label: "Weight Loss Flow", emoji: "🔥", href: "/posts/yoga#weight-loss" },
+      { label: "Muscle Toning & Sculpt", emoji: "💎", href: "/posts/yoga#muscle-toning" },
+      { label: "Hormonal Balance Flow", emoji: "🌸", href: "/posts/yoga#hormone-balance" },
     ],
   },
   {
