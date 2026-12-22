@@ -61,6 +61,22 @@ const MOTHERHOOD_NAV = [
       { label: "Safety Warnings", emoji: "⚠️", href: "/posts/traveling-with-a-newborn#warnings" },
     ],
   },
+  {
+    id: "toddler",
+    label: "Baby & Toddler Nutrition",
+    emoji: "🥕",
+    href: "/posts/toddler-nutrition",
+    accentColor: "#fb923c",
+    iconBg: "rgba(251,146,60,0.15)",
+    subsections: [
+      { label: "6–9 Months", emoji: "🥣", href: "/posts/toddler-nutrition#6-9mo" },
+      { label: "9–12 Months", emoji: "🍌", href: "/posts/toddler-nutrition#9-12mo" },
+      { label: "1–2 Years", emoji: "🧒", href: "/posts/toddler-nutrition#12-24mo" },
+      { label: "2–3 Years", emoji: "🍽️", href: "/posts/toddler-nutrition#24-36mo" },
+      { label: "Introducing Allergens", emoji: "🥜", href: "/posts/toddler-nutrition#allergens" },
+      { label: "Toddler Meal Planner", emoji: "🍽️", href: "/toddler-meal-planner" },
+    ],
+  },
 ];
 
 // Separate Sattvik section
@@ -300,10 +316,7 @@ export default function NavDrawer({ variant = "dark" }: Props) {
         >
           {[
             { href: "/learn", label: "🎯 Learn & Play" },
-            { href: "/toddler-meal-planner", label: "🍽️ Toddler Meal Planner" },
             { href: "/fruit-guide", label: "🍓 Did You Know?" },
-            { href: "/yoga-ai", label: "🧘 Femi9 Yoga AI" },
-            { href: "/fit-ai", label: "🥗 Femi9 Fit AI" },
             { href: "/agents", label: "🤖 Use Femi9 with your AI" },
           ].map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="block text-white/60 hover:text-white text-sm transition-colors">

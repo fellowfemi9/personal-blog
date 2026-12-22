@@ -60,6 +60,22 @@ const MOTHERHOOD = [
       { label: "Safety Warnings", emoji: "⚠️", href: "/posts/traveling-with-a-newborn#warnings" },
     ],
   },
+  {
+    id: "toddler",
+    label: "Baby & Toddler Nutrition",
+    emoji: "🥕",
+    href: "/posts/toddler-nutrition",
+    accentColor: "#fb923c",
+    iconBg: "rgba(251,146,60,0.15)",
+    subsections: [
+      { label: "6–9 Months", emoji: "🥣", href: "/posts/toddler-nutrition#6-9mo" },
+      { label: "9–12 Months", emoji: "🍌", href: "/posts/toddler-nutrition#9-12mo" },
+      { label: "1–2 Years", emoji: "🧒", href: "/posts/toddler-nutrition#12-24mo" },
+      { label: "2–3 Years", emoji: "🍽️", href: "/posts/toddler-nutrition#24-36mo" },
+      { label: "Introducing Allergens", emoji: "🥜", href: "/posts/toddler-nutrition#allergens" },
+      { label: "Toddler Meal Planner", emoji: "🍽️", href: "/toddler-meal-planner" },
+    ],
+  },
 ];
 
 const SATTVIK = {
@@ -227,10 +243,7 @@ export default function Sidebar() {
           </p>
           <div className="space-y-0.5">
             <StoryNavLink href="/learn" label="Quizzes & Packing Game" emoji="🎯" accentColor="#f0abfc" />
-            <StoryNavLink href="/toddler-meal-planner" label="Toddler Meal Planner" emoji="🍽️" accentColor="#6ee7b7" />
             <StoryNavLink href="/fruit-guide" label="Did You Know? Fruit Guide" emoji="🍓" accentColor="#fde047" />
-            <StoryNavLink href="/yoga-ai" label="Femi9 Yoga AI" emoji="🧘" accentColor="#6ee7b7" />
-            <StoryNavLink href="/fit-ai" label="Femi9 Fit AI" emoji="🥗" accentColor="#c4b5fd" />
             <StoryNavLink href="/agents" label="Use Femi9 with your AI" emoji="🤖" accentColor="#a78bfa" />
           </div>
         </div>
