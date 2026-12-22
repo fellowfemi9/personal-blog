@@ -70,7 +70,7 @@ test("search_guides returns cited excerpts from the right guide, with the health
     assert.equal(searchSections(q, 1)[0]?.url, url, q);
     const { text, isError } = toolText("search_guides", { query: q, limit: 3 });
     assert.equal(isError, false);
-    assert.ok(text.includes(`https://femi9power.com${url}`), q);
+    assert.ok(text.split("\n").includes(`Source: https://femi9power.com${url}`), q);
     assert.ok(text.endsWith(HEALTH_NOTICE), q);
   }
 });
@@ -134,8 +134,9 @@ test("markdown, llms.txt and llms-full.txt are built only from the registry", ()
   assert.equal(storyMarkdown("not-a-story"), null);
   const index = llmsTxt();
   assert.match(index, /^# Femi9 Power\n\n> /);
-  assert.ok(index.includes("https://femi9power.com/mcp"));
-  for (const g of GUIDES) assert.ok(index.includes(`https://femi9power.com/posts/${g.slug}.md`));
+  const lines = index.split("\n");
+  assert.ok(lines.some((l) => l.startsWith("- [MCP server](https://femi9power.com/mcp):")));
+  for (const g of GUIDES) assert.ok(lines.some((l) => l.startsWith(`- [${g.title}](https://femi9power.com/posts/${g.slug}.md):`)), g.slug);
   const full = llmsFullTxt();
   for (const g of GUIDES) assert.ok(full.includes(`# ${g.title}`));
   assert.ok(!full.includes("You are the friendly"), "assistant system prompt must not leak into agent content");
