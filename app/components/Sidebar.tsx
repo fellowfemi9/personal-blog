@@ -72,6 +72,7 @@ const MOTHERHOOD = [
       { label: "9–12 Months", emoji: "🍌", href: "/posts/toddler-nutrition#9-12mo" },
       { label: "1–2 Years", emoji: "🧒", href: "/posts/toddler-nutrition#12-24mo" },
       { label: "2–3 Years", emoji: "🍽️", href: "/posts/toddler-nutrition#24-36mo" },
+      { label: "Introducing Allergens", emoji: "🥜", href: "/posts/toddler-nutrition#allergens" },
     ],
   },
 ];

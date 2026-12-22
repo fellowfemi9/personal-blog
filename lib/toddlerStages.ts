@@ -85,3 +85,23 @@ export function stageGrams(s: Stage, weightKg: number) {
   protein[0] = Math.max(protein[0], s.proteinMinG);
   return { kcal: [lo, hi] as [number, number], fat: g(s.fat, 9), carbs: g(s.carbs, 4), protein };
 }
+
+// Introducing common allergens (AAP / NIAID guidance): early, one at a time, kept up.
+export const ALLERGEN_INTRO = {
+  risk: [
+    { title: "Most babies", text: "No severe eczema and no known food allergy? You can introduce common allergens at home once your baby is ready for solids, around 6 months. A family history of allergy alone is not a reason to wait." },
+    { title: "Higher risk", text: "Moderate-to-severe eczema or an existing food allergy? Talk to your pediatrician or an allergist first. They may suggest starting peanut and egg at 4–6 months, or giving the first taste in the office." },
+    { title: "No routine testing", text: "Allergy tests for foods your baby has never eaten often give false positives and lead to avoiding foods unnecessarily." },
+  ],
+  steps: [
+    "Introduce one new allergen at a time: peanut, egg, dairy, soy, wheat, sesame, tree nuts, fish, or shellfish.",
+    "Offer it in the morning or early afternoon, when your baby will be awake for 2+ hours and your pediatrician's office is open.",
+    "Start with a tiny taste (about ¼ teaspoon) mixed into a food your baby already eats. If there's no reaction after 10–15 minutes, offer the rest.",
+    "Prepare it safely: thin smooth nut butter with warm water, breast milk, or puree; serve egg well-cooked and mashed; offer plain yogurt or soft cheese, not cow's milk as a drink before age 1.",
+    "Don't rub food on your baby's skin to \"test\" it. It isn't reliable and may increase sensitization in babies with eczema.",
+    "Once a food is tolerated, keep offering it about twice a week.",
+  ],
+  mild: "A few hives or red spots around the mouth, mild flushing, or a new runny nose: stop the food, watch closely, and call your pediatrician.",
+  severe: "Widespread hives; swelling of the lips, tongue, or face; repeated vomiting; coughing, wheezing, or trouble breathing; or sudden floppiness or unresponsiveness: call 911 now, and use an epinephrine auto-injector if one was prescribed.",
+  sources: "American Academy of Pediatrics (HealthyChildren.org food allergy prevention tips), Children's Hospital Los Angeles parent's guide, and the Solid Starts allergen introduction guide.",
+} as const;

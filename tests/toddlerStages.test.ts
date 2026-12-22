@@ -19,3 +19,12 @@ test("grams for the day", () => {
   assert.equal(stageGrams(STAGES[0], 8).protein[0], 16);
   assert.equal(stageGrams(STAGES[0], 5).protein[0], 11, "never below the 11 g DRI");
 });
+
+test("allergen guidance keeps the safety essentials", async () => {
+  const { ALLERGEN_INTRO: A } = await import("../lib/toddlerStages.ts");
+  const all = JSON.stringify(A);
+  assert.match(A.severe, /911/);
+  assert.match(all, /never before 4 months|4–6 months/);
+  assert.match(all, /one new allergen at a time/i);
+  assert.doesNotMatch(all, /whole (peanut|nut)s? (are|is) (fine|safe)/i);
+});
