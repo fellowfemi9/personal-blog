@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ConnectAiButton from "./ConnectAiButton";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
@@ -99,6 +100,7 @@ const YOGA = {
   accentColor: "#6ee7b7",
   iconBg: "rgba(110,231,183,0.15)",
   subsections: [
+    { label: "Pose Library", emoji: "📸", href: "/posts/yoga#poses" },
     { label: "Morning Energy Flow", emoji: "☀️", href: "/posts/yoga#morning-energy" },
     { label: "Stress Melt & Release", emoji: "🌿", href: "/posts/yoga#stress-melt" },
     { label: "Deep Hip Opening", emoji: "🤸", href: "/posts/yoga#hip-opening" },
@@ -112,13 +114,14 @@ const YOGA = {
 
 const RECIPES = {
   id: "recipes",
-  label: "Recipes",
+  label: "Recipes for the Family",
   emoji: "🍲",
   href: "/posts/recipes",
   accentColor: "#fbbf24",
   iconBg: "rgba(251,191,36,0.15)",
   subsections: [
-    { label: "Recipe Box", emoji: "📖", href: "/posts/recipes" },
+    { label: "Femi9 Fit (for mom)", emoji: "💪", href: "/posts/recipes#fit" },
+    { label: "For Little Ones", emoji: "🧒", href: "/posts/recipes#kids" },
     { label: "Toddler Meal Planner", emoji: "🍽️", href: "/toddler-meal-planner" },
   ],
 };
@@ -238,6 +241,8 @@ export default function Sidebar() {
           </p>
         </Link>
       </div>
+
+      <div className="px-3 pt-3 flex-shrink-0"><ConnectAiButton compact /></div>
 
       {/* Nav — scrollable */}
       <div className="flex-1 overflow-y-auto py-3 px-2 space-y-4">

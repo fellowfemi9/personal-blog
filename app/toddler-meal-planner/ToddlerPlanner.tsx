@@ -257,12 +257,12 @@ const KINDS = [
   { id: "snack", label: "🍎 Snacks" },
 ] as const;
 
-export function RecipeBox() {
+export function RecipeBox({ ideas = MEAL_IDEAS }: { ideas?: readonly MealIdea[] } = {}) {
   const [kind, setKind] = useState<(typeof KINDS)[number]["id"]>("all");
   const [excluded, setExcluded] = useState<Allergen[]>([]);
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
-  const shown = MEAL_IDEAS.filter((m) =>
+  const shown = ideas.filter((m) =>
     (kind === "all" || m.pool === kind) &&
     !m.allergens.some((a) => excluded.includes(a)) &&
     (!q || `${m.name} ${m.how} ${m.recipe.ingredients.join(" ")}`.toLowerCase().includes(q)));

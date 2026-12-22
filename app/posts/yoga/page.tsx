@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageHeader from "@/app/components/PageHeader";
 import { DisclaimerBanner } from "@/app/components/HealthDisclaimer";
 import YogaChecklist from "./YogaChecklist";
+import PoseLibrary from "./PoseLibrary";
 
 export const metadata: Metadata = { title: "Personal Yoga Guide | Femi9 Power", description: "Your personal yoga guide: curated sequences for every level, as step-by-step pose checklists." };
 
@@ -31,7 +32,13 @@ export default function YogaGuide() {
             <li>Stop if you feel pain, dizziness, or strain</li>
           </ul>
         </section>
+        <h2 className="text-xl font-black text-gray-900 pt-2">🧘 Curated sequences</h2>
         <YogaChecklist />
+        <section id="poses" className="scroll-mt-20 space-y-3 pt-4">
+          <h2 className="text-xl font-black text-gray-900">📸 Pose library</h2>
+          <p className="text-sm text-gray-600">Femi9&apos;s own poses, from beginner to advanced, with alignment cues, breath, and when to skip. Tick off the ones you practice.</p>
+          <PoseLibrary />
+        </section>
       </main>
     </div>
   );
