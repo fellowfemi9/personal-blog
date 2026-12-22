@@ -1,3 +1,4 @@
+import ConnectAiButton from "@/app/components/ConnectAiButton";
 import Link from "next/link";
 import { DisclaimerBanner } from "@/app/components/HealthDisclaimer";
 import { getAllPostsMeta } from "@/lib/posts";
@@ -107,8 +108,8 @@ const POSTS = [
   },
   {
     href: "/posts/recipes",
-    title: "Recipes",
-    description: "Simple Indian and vegetarian recipes with ingredient checklists, numbered steps, and allergen filters.",
+    title: "Recipes for the Family",
+    description: "Femi9 Fit recipes for mom, including seed cycling, plus toddler-friendly Indian and vegetarian recipes, with checklists and allergen filters.",
     tag: "Recipes",
     gradient: "from-amber-500 via-orange-400 to-rose-400",
     tagBg: "bg-amber-50 text-amber-700 border border-amber-200",
@@ -196,6 +197,10 @@ export default async function Home() {
           <p className="text-white/60 text-lg font-light leading-relaxed mb-8">
             For women who are many things at once — and refuse to shrink any of them.
           </p>
+          <div className="mb-8">
+            <ConnectAiButton />
+            <p className="text-white/50 text-xs mt-2">Free · works with Claude, ChatGPT, VS Code, and Cursor</p>
+          </div>
           <div className="flex flex-wrap gap-2 justify-center">
             {PILLARS.map((p) => (
               <span key={p.label} className={`text-white text-xs font-semibold px-3 py-1 rounded-full ${p.color} bg-opacity-80`}>

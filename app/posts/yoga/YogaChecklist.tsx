@@ -2,7 +2,25 @@
 
 // Pose checklists; ticks stay in component state.
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { SEQUENCES } from "@/lib/yogaSequences";
+
+// Match a sequence pose to one of Femi9's own photos by keyword.
+const PHOTO: [RegExp, string][] = [
+  [/downward dog|adho mukha/i, "/yoga/poses/downward-facing-dog.jpg"],
+  [/warrior iii|virabhadrasana iii/i, "/yoga/prenatal-warrior-3.jpeg"],
+  [/warrior ii|virabhadrasana ii/i, "/yoga/warrior-2.jpeg"],
+  [/warrior i|virabhadrasana i/i, "/yoga/warrior-1.jpeg"],
+  [/cat-cow|marjaryasana/i, "/yoga/cat-cow.jpeg"],
+  [/cow pose/i, "/yoga/poses/cat-pose.jpg"],
+  [/pigeon/i, "/yoga/pigeon.jpeg"],
+  [/legs-up-the-wall|viparita karani/i, "/yoga/legs-up-wall.jpeg"],
+  [/low lunge|anjaneyasana/i, "/yoga/poses/low-lunge-with-chest-opener-or-modified-anjaneyasana.jpg"],
+  [/forward fold|paschimottanasana/i, "/yoga/poses/forward-bend-with-knee-touching-the-head.jpg"],
+  [/side bend/i, "/yoga/side-bend.jpeg"],
+  [/goddess|malasana/i, "/yoga/goddess.jpeg"],
+];
+const photoFor = (name: string, own?: string) => own ?? PHOTO.find(([re]) => re.test(name))?.[1];
 
 const LEVELS = ["Everyone", "Beginner", "Intermediate"] as const;
 
@@ -51,6 +69,11 @@ export default function YogaChecklist() {
               <label className="flex items-start gap-3 cursor-pointer rounded-xl border border-emerald-50 p-3">
                 <input type="checkbox" className="mt-1 h-5 w-5 accent-emerald-600" checked={!!done[s.id + p.name]}
                   onChange={(e) => setDone({ ...done, [s.id + p.name]: e.target.checked })} />
+                {photoFor(p.name, "image" in p ? (p.image as string) : undefined) && (
+                  <span className="relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-lg bg-emerald-50">
+                    <Image src={photoFor(p.name, "image" in p ? (p.image as string) : undefined)!} alt="" fill sizes="64px" className="object-cover" />
+                  </span>
+                )}
                 <span className="flex-1 text-sm">
                   <span className={`font-bold ${done[s.id + p.name] ? "line-through text-gray-400" : "text-gray-900"}`}>{i + 1}. {p.name}</span>
                   <span className="text-gray-500"> · {p.duration}</span>
